@@ -1,0 +1,75 @@
+
+:root{--v13-ui-fill:linear-gradient(180deg,#303536eb,#141819f5 55%,#191d1eea);--v13-ui-line:#777e80;--v13-ui-ink:#f3f0e9;--v13-ui-shadow:0 2px 5px #000a,inset 0 0 0 1px #141819,inset 0 1px 0 #ffffff23;--v13-return:#dc4628}
+.v13-shelf{overflow:visible!important}
+.v13-case{position:absolute;display:block;padding:0!important;border:0!important;background:none!important;pointer-events:auto;cursor:pointer!important;overflow:visible;isolation:isolate;transform-origin:bottom center;box-shadow:none!important;transition:transform .24s ease}
+.v13-case-face{position:absolute;inset:0;display:block;overflow:hidden;border-radius:1px;background:linear-gradient(90deg,#111719 0%,#6e79794d 8%,#050809 17%,transparent 26%,transparent 75%,#878f895c 87%,#0d1215 100%),linear-gradient(180deg,#111718 0 32%,var(--paper) 32% 97%,#151a1a 97%);border:1px solid #4d585a9d;border-top-color:#9ba3a08c;box-shadow:inset 1px 0 #bbc2b54d,inset -1px 0 #010304c4,1px .5px 1px #0009;filter:saturate(.65) brightness(.88)}
+.v13-case-top{position:absolute;left:0;right:0;height:1.05cqw;bottom:99.7%;transform:skewX(46deg);transform-origin:bottom left;background:linear-gradient(90deg,#151b1d,#868f8d 13%,#575e5e 22%,#555c5b 74%,#181e20 93%);border-top:1px solid #7e8584a8;border-bottom:1px solid #2a3335;box-shadow:inset 1px 0 #a1a7a24d}
+.v13-case-side{position:absolute;z-index:-1;top:0;bottom:0;right:99%;width:1.08cqw;transform-origin:100% 50%;transform:skewY(45deg);background:linear-gradient(110deg,#7e88953b,#0a111666 45%,#040809c9),var(--art) left center/auto 100% no-repeat;border:1px solid #4d5c60;border-left-color:#777c78a8;box-shadow:inset 0 0 4px #10171a}
+.v13-case-brand{position:absolute;top:4%;left:0;right:0;text-align:center;font:700 .34cqw/1 var(--v10-latin);color:#b5b9b2;letter-spacing:0}
+.v13-case-print{position:absolute;top:35%;bottom:11%;left:50%;transform:translateX(-50%);display:block;white-space:nowrap;writing-mode:vertical-rl;letter-spacing:.03em;text-orientation:mixed;color:#21282a;font:700 .48cqw/1 var(--v10-latin)}
+.v13-case-num{position:absolute;bottom:4%;left:0;right:0;text-align:center;font:700 .34cqw var(--v10-latin);color:#242a28}
+.v13-case:hover,.v13-case:focus-visible{transform:translateY(-.65cqw);outline:none!important;z-index:50!important}
+.v13-case:hover .v13-case-face,.v13-case:focus-visible .v13-case-face{filter:brightness(1.05);box-shadow:inset 1px 0 #dbd6c3a0,inset -1px 0 #111,0 0 .35cqw #f1c78250}
+.v12-room .v12-bank{display:none!important}
+.v13-ps-rig{position:absolute;pointer-events:none;z-index:18;perspective:1200px;transform-style:preserve-3d;overflow:visible}
+.v13-ps-slot{position:absolute;left:2%;right:2%;top:2.7%;height:13.5%;border-radius:50%;background:radial-gradient(ellipse at center,#8e9390 0 6%,#0b1012 9% 19%,#2a2f30 20% 57%,#111718 58% 82%,#6e736f 86%);border:1px solid #888d86;box-shadow:inset 0 2px 4px #000c;opacity:0;transition:opacity .18s}
+.v13-ps-rig.opening .v13-ps-slot,.v13-ps-rig.closing .v13-ps-slot{opacity:1}
+.v13-ps-hinge{position:absolute;left:19%;right:19%;height:4%;top:0;border-radius:2px;background:linear-gradient(#c0beb5,#737972);box-shadow:0 1px 2px #101918}
+.v13-ps-lid{position:absolute;left:0;right:0;top:2%;height:96%;border-radius:50%;transform-origin:center top;transform:rotateX(82deg);background:radial-gradient(ellipse at 50% 53%,#a8aaa1 0 10%,#b8b9b0 12% 36%,#a2a39b 37% 49%,#c6c7be 50% 67%,#969991 72% 94%,#cbcbbf);border:1px solid #d2d2c7;box-shadow:inset 0 0 0 2px #7e817999,0 1px 3px #121719;opacity:1;transition:transform .43s cubic-bezier(.15,.8,.27,1);z-index:2}
+.v13-ps-lid i{position:absolute;inset:31%;border:1px solid #8a8e83;border-radius:50%;box-shadow:inset 0 1px 2px #73776c,0 1px 1px #d2d4c8}
+.v13-ps-rig.opening .v13-ps-lid{transform:rotateX(141deg)}
+.v13-ps-loaded{position:absolute;top:2.9%;left:6%;right:6%;height:12%;border-radius:50%;background:var(--disc) center/100% 100% no-repeat;box-shadow:0 1px 1px #070a0a;opacity:0;z-index:1}
+.v13-ps-rig.loaded .v13-ps-loaded{opacity:1}
+.v13-ps-rig.closing .v13-ps-loaded{opacity:0;transition:opacity .32s}
+.v13-disc-flight{position:fixed;z-index:999;pointer-events:none;object-fit:contain;border-radius:50%;transform-origin:center;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 2px #0007);will-change:transform}
+.v13-return,.v9-navlinks button.v13-return{width:48px!important;height:32px!important;min-height:0!important;padding:0!important;color:var(--v13-return)!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;display:grid!important;place-items:center;overflow:visible!important}
+.v13-return svg,.v9-navlinks .v13-return svg{width:48px!important;height:32px!important;fill:none!important;stroke:none!important;filter:drop-shadow(0 2px 2px #0009)}
+.v13-return:hover{filter:brightness(1.22);transform:translateY(-1px)}
+.v13-return:before,.v13-return:after{display:none!important}
+.crt-exit.v13-return{z-index:40;right:18px!important;top:16px!important;position:absolute!important}
+.ps-close.v13-return,.v10-radio-close.v13-return,.v7-panel-close.v13-return,.detail-light .close.v13-return,.light .close.v13-return{position:absolute!important;right:18px!important;top:16px!important;z-index:110}
+.v12-rack-back.v13-return{position:absolute!important;left:4%;top:5%;width:48px!important;height:32px!important}
+.v12-rack .v12-rack-tools button:not(.v13-return){width:38px;height:38px}
+.v12-fashion .v12-rack{height:clamp(390px,58dvh,610px)!important;min-height:0!important;margin:0!important}
+.v12-rack .v12-rail{top:14%;left:11%;right:11%}
+.v12-rack .v12-shirts{top:14%;left:12%;right:12%;height:calc(100% - 15%);display:block;--shirt-w:clamp(200px,23vw,315px)}
+.v12-rack:not(.detail) .v12-garment{position:absolute!important;left:var(--pos)!important;top:0!important;width:var(--shirt-w)!important;height:var(--shirt-w)!important;transform:translateX(-50%)!important;pointer-events:none!important;transition:left .52s cubic-bezier(.18,.83,.27,1)!important}
+.v12-rack:not(.detail) .v12-garment .v12-garment-object{transform:translateX(-50%) rotateY(var(--side))!important;transition:transform .51s cubic-bezier(.18,.83,.27,1)!important}
+.v12-rack:not(.detail) .v12-garment.active .v12-garment-object{transform:translateX(-50%) rotateY(0deg)!important}
+.v13-hit-layer{position:absolute;z-index:12;top:14%;left:12%;right:12%;height:78%;display:flex;gap:0;pointer-events:auto}
+.v13-hit-layer button{flex:1;min-width:0;height:100%;background:transparent!important;border:0!important;outline:none;cursor:pointer!important}
+.v13-hit-layer button:focus-visible{outline:1px dashed #89928f}
+.v13-hit-layer[hidden],.v12-rack.detail .v13-hit-layer{display:none!important}
+.v12-rack.detail{height:clamp(480px,66dvh,670px)!important}
+.v12-rack.detail .v12-shirts{top:10%;--shirt-w:clamp(250px,27vw,390px)}
+.v12-rack.detail .v12-garment:not(.active){opacity:.10}
+.v12-rack.detail .v12-garment[style*="--delta: 2"],.v12-rack.detail .v12-garment[style*="--delta: -2"],.v12-rack.detail .v12-garment[style*="--delta: 3"],.v12-rack.detail .v12-garment[style*="--delta: -3"]{opacity:0}
+.v12-rack .v12-garment-title{bottom:3%;font-size:19px}
+@media(max-width:780px){.v9-navlinks{gap:3px!important}.v9-navlinks button{padding:5px 6px!important;font-size:11px!important}.v9-navlinks button svg{width:14px;height:14px}.v12-rack .v12-shirts{left:5%;right:5%;--shirt-w:165px}.v13-hit-layer{left:5%;right:5%}.v12-rack.detail .v12-shirts{--shirt-w:240px}}
+/* Match the source plate's optical softness rather than a vector outline. */
+.v13-case-face{filter:saturate(.72) brightness(.83) blur(.13px);border-color:#5b65657d}
+.v13-case-top{filter:brightness(.78) blur(.12px);border-top-color:#868e8b75}
+.v13-case-side{filter:saturate(.8) brightness(.83) blur(.15px)}
+.v13-case:hover .v13-case-face,.v13-case:focus-visible .v13-case-face{filter:brightness(1.01) blur(.1px)}
+/* In the straight-on photograph the console top is foreshortened. The lid
+   pivots at its actual back seam, rather than hovering above a fake tray. */
+.v13-ps-rig{perspective:1600px}
+.v13-ps-lid{top:2%;background:radial-gradient(ellipse at 42% 40%,#c7c5ba 0%,#b5b6ac 55%,#a2a69b 82%,#7e847a 100%);border-color:#c2c3b7;box-shadow:inset 0 0 0 1px #7b80769e,0 1px 3px #0f1415;transform:rotateX(85deg)}
+.v13-ps-lid i{inset:29%;border-color:#9b9e93;box-shadow:inset 0 1px 2px #848a8170,0 1px 1px #d2d4c89a}
+.v13-ps-rig.opening .v13-ps-lid{transform:rotateX(128deg)}
+.v13-ps-slot{height:9%;top:2.3%;box-shadow:inset 0 1px 3px #000c}
+.v13-ps-loaded{height:8%;top:2.9%}
+.v13-ps-hinge{left:20%;right:20%;top:0;height:3.5%;background:linear-gradient(#aeafa5,#686e65)}
+.v12-fashion .v12-rack{height:clamp(350px,51dvh,560px)!important}
+.v12-rack.detail{height:clamp(440px,62dvh,620px)!important}
+.v8-program{width:34.5%;left:4.25%}
+.v8-program-row{grid-template-columns:25% 3% minmax(0,1fr) 6% 31%;padding:0 .85vw}
+.v8-program-row strong{font-size:clamp(14px,1.4vw,24px)}
+.v8-channel-kind{font-size:clamp(10px,1.05vw,17px)}
+
+
+@media(max-width:780px){.v8-program{width:86%;left:7%}.v8-channel-kind{font-size:11px}}
+/* Visible hinge knuckles remain joined to the rear seam during rotation. */
+.v13-ps-hinge{left:29%;right:29%;top:-.7%;height:7%;border:1px solid #777d72;border-bottom-color:#4e5654;border-radius:2px;background:linear-gradient(180deg,#c0c0b4,#969b90 45%,#6c766d);box-shadow:0 1px 2px #111c1b}
+.v13-ps-lid:before{content:"";position:absolute;left:25%;right:25%;top:-1.5%;height:8%;background:linear-gradient(180deg,#b0b1a4,#8d9388);border:1px solid #858d80;border-radius:3px;z-index:-1}
+:root{--v13-return:#dc3c24}

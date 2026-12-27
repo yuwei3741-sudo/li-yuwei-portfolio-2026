@@ -1,0 +1,81 @@
+/* V9: no independent navbar background or left mark. The navigation
+   reads as part of the scene, not another rectangular design layer. */
+header.v9-nav,body[data-view="0"] header.v9-nav{position:fixed;inset:0 0 auto;display:flex;justify-content:flex-end;align-items:center;width:100%;height:9.15dvh;min-height:54px;max-height:88px;padding:0 3.2vw!important;background:transparent!important;border:0!important;box-shadow:none!important;z-index:48;pointer-events:none}
+header.v9-detail-hidden,body[data-view="4"] header.v9-nav{display:none!important}
+.v9-navlinks{pointer-events:auto;display:flex;align-items:center;gap:clamp(17px,2.05vw,35px);justify-content:flex-end;margin:0}
+.v9-navlinks button{display:flex;align-items:center;gap:7px;padding:4px 0;background:transparent;border:0;color:#f1ede6;font:500 clamp(12px,.95vw,16px)/1.15 "Microsoft YaHei","Segoe UI",sans-serif;opacity:.89;white-space:nowrap;text-shadow:0 1px 5px #000c;pointer-events:auto;position:relative}
+.v9-navlinks button svg{width:clamp(16px,1.32vw,22px);height:clamp(16px,1.32vw,22px);fill:none;stroke:#f4eee5;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.v9-navlinks button.v8-help svg{width:clamp(18px,1.65vw,25px);height:clamp(18px,1.65vw,25px)}
+.v9-navlinks button:hover,.v9-navlinks button.active{color:white;opacity:1}
+.v9-navlinks button.active:after{content:"";position:absolute;left:1px;right:1px;bottom:-4px;height:1px;background:#e5d7c7aa}
+.v9-navlinks button:last-child{opacity:.89}
+.v9-photo-repair{position:absolute;display:block;z-index:2;background-image:var(--v7-plate);background-repeat:no-repeat;pointer-events:none;filter:contrast(1.055) saturate(.91);mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent 100%),linear-gradient(0deg,transparent 0%,#000 5%,#000 95%,transparent 100%);mask-composite:intersect}
+.v9-top-scrim{position:absolute;inset:0 0 auto;height:18.5%;z-index:4;pointer-events:none;background:linear-gradient(180deg,#100b08c4 0%,#100b08a6 27%,#100b0877 57%,#100b0824 83%,transparent 100%)}
+.v9-room #shelf.v9-shelf{z-index:13;perspective:none;isolation:isolate;overflow:visible!important}
+.v9-case-contact{position:absolute;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 52% 63%,#0a0604bd 2%,#1008068b 44%,#10080622 72%,transparent 84%);transform:skewY(-3.5deg);transform-origin:left center;filter:blur(.20cqw);opacity:.9;border-radius:45%}
+.v9-case-occlusion{position:absolute;z-index:1;pointer-events:none;background:linear-gradient(95deg,#201a15 0%,#121311 18%,#151613 65%,#26231d 97%,#17130e);clip-path:polygon(0% 12%,18% 9%,39% 4%,56% 2%,75% 0%,99% 4%,100% 84%,84% 89%,54% 95%,22% 98%,0% 99%);filter:brightness(.9)}
+/* Individual optically thin cases — six physical planes, no flat spine
+   screenshot, no laminated labels on a row of unrelated boxes. */
+.v9-room .v6-table-case.v9-upright{
+ position:absolute;display:block;pointer-events:auto;min-width:0;aspect-ratio:auto;
+ padding:0!important;margin:0!important;bottom:auto!important;flex:none!important;
+ background:transparent!important;border:0;box-shadow:none;overflow:visible;
+ transform:none!important;isolation:auto;filter:none;perspective:64cqw;
+ --shell-depth:.72cqw;--shell-width:9.75cqw;transition:none
+}
+.v9-upright:before,.v9-upright:after{display:none!important}
+.v9-jewel-object{
+ position:absolute;left:50%;top:0;width:var(--shell-width);height:100%;
+ display:block;transform-style:preserve-3d;
+ transform:translateX(-50%) rotateY(var(--turn)) rotateX(-3.7deg) rotateZ(var(--lean));
+ transform-origin:50% 100%;pointer-events:none;transition:transform .3s cubic-bezier(.22,.65,.25,1),filter .25s;
+}
+.v9-case-front,.v9-case-back,.v9-case-side,.v9-case-right,.v9-case-top,.v9-case-bottom{position:absolute;display:block;backface-visibility:hidden;box-sizing:border-box;overflow:hidden}
+.v9-case-front,.v9-case-back{inset:0;border:1px solid #aeb6b09b;border-radius:1.5px;background:#1b1d19;box-shadow:inset 0 0 0 1px #c3c6b71f}
+.v9-case-front{transform:translateZ(calc(var(--shell-depth)*.5))}
+.v9-case-back{transform:rotateY(180deg) translateZ(calc(var(--shell-depth)*.5));background:#191a18;border-color:#73796f80}
+.v9-case-front img,.v9-case-back img{position:absolute;inset:1.6%;width:96.8%;height:96.8%;object-fit:cover;display:block;filter:brightness(.82) saturate(.85);pointer-events:none}
+.v9-case-back img{filter:brightness(.49) saturate(.63)}
+.v9-front-clips{position:absolute;inset:0;pointer-events:none;box-shadow:inset 1px 1px 0 #eee9d5a8,inset -1px -1px 0 #828b80a8}
+.v9-front-clips:before,.v9-front-clips:after{content:"";position:absolute;right:3%;width:6%;height:2%;border:1px solid #d7d7cd83;background:#d6d9cd21;border-radius:1px}
+.v9-front-clips:before{top:6%}.v9-front-clips:after{bottom:6%}
+.v9-crystal-reflection{display:block;position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(137deg,#eeead32c,transparent 16% 40%,#e2dfcc20 42%,transparent 47% 84%,#e2d9b92c 97%)}
+.v9-case-side{top:0;bottom:0;left:calc(var(--shell-depth)*-.5);width:var(--shell-depth);transform:rotateY(-90deg);transform-origin:center;background:linear-gradient(90deg,#7c81796b 0%,transparent 10%,#04050561 15%,transparent 25%,#ffffff14 76%,#3d423a8a 94%),var(--case-paper);border:1px solid #b2b9ac80;border-top-color:#e0d4bca0;border-bottom-color:#8d7968;box-shadow:inset 1px 0 0 #e0dfc850,inset -1px 0 0 #020302b0;color:var(--case-ink)}
+.v9-spine-print-mark{position:absolute;top:3%;left:9%;right:9%;height:10%;display:block;background-image:var(--cover);background-size:950% auto;background-position:0 0;background-repeat:no-repeat;filter:brightness(.94);border-bottom:1px solid #cfccb24a}
+.v9-spine-print-title{position:absolute;left:50%;top:16%;bottom:14%;transform:translateX(-50%);writing-mode:vertical-rl;text-orientation:mixed;display:flex;align-items:center;justify-content:center;white-space:nowrap;font:600 .56cqw/1 "Arial Narrow","Segoe UI",sans-serif;letter-spacing:.018em;color:var(--case-ink);text-shadow:0 .5px #0004;overflow:hidden}
+.v9-case-side small{position:absolute;bottom:7%;left:0;right:0;text-align:center;font:500 .49cqw/1 "Consolas",monospace;color:var(--case-ink)}
+.v9-spine-print-color{position:absolute;left:12%;right:12%;bottom:2%;height:3%;background:var(--case-accent);opacity:.76}
+.v9-case-right{right:calc(var(--shell-depth)*-.5);top:0;bottom:0;width:var(--shell-depth);transform:rotateY(90deg);background:linear-gradient(90deg,#343830,#161915 32%,#41483c 89%,#a6ad9754);border:1px solid #a0a68c58;box-shadow:inset 1px 0 0 #d2d7ba37}
+.v9-case-top{left:0;right:0;top:calc(var(--shell-depth)*-.5);height:var(--shell-depth);transform:rotateX(90deg);background:linear-gradient(180deg,#9b9a80 0%,#3b3f36 12%,#292b26 61%,#828576 92%);border:1px solid #b7baa668;box-shadow:inset 1px 1px 0 #d2cbb357}
+.v9-case-bottom{left:0;right:0;bottom:calc(var(--shell-depth)*-.5);height:var(--shell-depth);transform:rotateX(-90deg);background:#161714;border:1px solid #6f6f5f87}
+.v9-room .v6-table-case.v9-upright:hover,.v9-room .v6-table-case.v9-upright:focus-visible{transform:none!important;outline:0;filter:none;z-index:38!important;box-shadow:none}
+.v9-upright:hover .v9-jewel-object,.v9-upright:focus-visible .v9-jewel-object{transform:translateX(-50%) translateY(-.32cqw) translateZ(.18cqw) rotateY(calc(var(--turn) - 5deg)) rotateX(-3.7deg) rotateZ(var(--lean));filter:drop-shadow(0 1px 2px #e6d8b74a)}
+.v9-upright:hover .v9-case-front img{filter:brightness(.97) saturate(.94)}
+.v9-upright:hover .v9-case-side{border-color:#e5d4b284}
+.v9-disc-tooltip{position:absolute;z-index:32;display:none;transform:translate(-50%,calc(-100% - .9cqw));pointer-events:none;background:#201811e8;border:1px solid #aea08b8f;padding:.36cqw .56cqw;white-space:nowrap;color:#f1e8d8;box-shadow:0 3px 10px #0005;font:400 .82cqw/1.15 "Microsoft YaHei",sans-serif;gap:.45cqw;align-items:center}
+.v9-disc-tooltip.visible{display:flex;animation:v9Tooltip .12s ease-out both}
+.v9-disc-tooltip small{font:400 .65cqw/1 "Consolas",monospace;color:#cdbb9f}
+.v9-disc-tooltip b{font-weight:500}
+.v9-disc-tooltip:after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#201811e8}
+@keyframes v9Tooltip{from{opacity:0}to{opacity:1}}
+.v9-room .v7-native-disc-hint{display:none!important}
+.v9-room .v7-photo-patch{z-index:3}
+.v8-guide-main .v9-disc-tooltip{display:none!important}
+@media(max-width:780px){
+ header.v9-nav,body[data-view="0"] header.v9-nav{height:48px;min-height:48px;max-height:none;padding:0 12px!important}
+ .v9-navlinks{gap:11px}.v9-navlinks button{font-size:10px;gap:3px}.v9-navlinks button svg{width:13px;height:13px}.v9-navlinks button.v8-help svg{width:15px;height:15px}
+ .v0{padding-top:65px!important}.v8-guide-main.v1{padding-top:57px!important}
+}
+/* Blend the reference's baked overlays into adjacent real timber.
+   More margin and tone-matching remove the old ghost outlines. */
+.v9-photo-repair{filter:brightness(var(--tone,1)) contrast(1.04) saturate(.91);mask-image:linear-gradient(90deg,transparent 0%,#000 9%,#000 91%,transparent 100%),linear-gradient(0deg,transparent 0%,#000 8%,#000 92%,transparent 100%)}
+.v9-top-scrim{height:20.5%;background:linear-gradient(180deg,#0f0b08e8 0%,#100b08d9 26%,#100b08b8 49%,#100b0870 68%,#100b082a 83%,transparent 100%)}
+.v9-room .v6-table-case.v9-upright:before{display:block!important;content:"";position:absolute;z-index:-1;left:-12%;right:-12%;height:.55cqw;bottom:-.1cqw;border:0;border-radius:50%;background:#170e08d1;filter:blur(.17cqw);transform:scaleY(.6);pointer-events:none}
+.v9-room .v6-table-case.v9-upright:hover:before{opacity:.75;filter:blur(.22cqw)}
+/* Match the original footer's bottom edge on every monitor. Cards use
+   only their single native context label; no duplicated permanent tags. */
+.v8-footer-count{bottom:0}
+.v9-room .v9-case-occlusion{opacity:.96}
+.v9-room .v9-case-front img{filter:brightness(.84) saturate(.84)}
+.v9-room .v9-case-top{border-top-color:#c1b6a17d}
+.v9-room #screen:hover{outline:0;box-shadow:inset 0 0 .45cqw #b4d3b41c!important}

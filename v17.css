@@ -1,0 +1,88 @@
+/* V17: tactile field control plates, hazard yellow details, original room. */
+:root{--v17-yellow:#ffdf27;--v17-stripe:repeating-linear-gradient(135deg,#222323 0 4px,#f9dc2d 4px 8px);--v15-hardware-bg:linear-gradient(#47494a,#292b2b 30%,#16191a 78%,#272a2b);--v15-hardware-line:#747777;--v15-hardware-ink:#f4f1e4;--v15-hardware-gold:#ffdf27;--v15-hardware-shadow:0 2px 3px #000c,inset 0 0 0 1px #15191a,inset 0 0 0 3px #ffffff12}
+header.v17-hud{padding:0 2.8vw!important;height:9.15dvh}
+.v17-navlinks{gap:clamp(4px,.57vw,11px)!important;align-items:center!important}
+header.v17-hud .v17-navlinks>button.v17-big{position:relative;min-width:clamp(91px,7.15vw,128px);height:clamp(34px,3.04vw,53px);padding:5px 9px!important;gap:6px!important;opacity:1;overflow:visible;justify-content:flex-start}
+.v17-big>span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05}
+.v17-big strong{font:800 clamp(12px,1.06vw,19px)/1.08 "Microsoft YaHei",sans-serif;letter-spacing:.035em;color:inherit}
+.v17-big small,.v17-mini small{font:700 clamp(5.5px,.49vw,9px)/1.1 "Arial Narrow",Arial,sans-serif;letter-spacing:.035em;color:#b6b9b3;white-space:nowrap}
+header.v17-hud .v17-navlinks>button.v17-big svg{width:clamp(19px,1.69vw,29px)!important;height:clamp(19px,1.69vw,29px)!important;stroke-width:2.2}
+.v17-status-led{position:absolute;right:6px;top:5px;width:4px;height:4px;border-radius:50%;background:var(--v17-yellow);box-shadow:0 0 3px #ffe23c}
+.v17-brackets{position:absolute;inset:-5px;pointer-events:none;border-radius:5px;background:linear-gradient(var(--v17-yellow),var(--v17-yellow)) left top/10px 1px,linear-gradient(var(--v17-yellow),var(--v17-yellow)) left top/1px 10px,linear-gradient(var(--v17-yellow),var(--v17-yellow)) right top/10px 1px,linear-gradient(var(--v17-yellow),var(--v17-yellow)) right top/1px 10px,linear-gradient(var(--v17-yellow),var(--v17-yellow)) left bottom/10px 1px,linear-gradient(var(--v17-yellow),var(--v17-yellow)) left bottom/1px 10px,linear-gradient(var(--v17-yellow),var(--v17-yellow)) right bottom/10px 1px,linear-gradient(var(--v17-yellow),var(--v17-yellow)) right bottom/1px 10px;background-repeat:no-repeat;opacity:0}
+header.v17-hud .v17-navlinks>button.v17-big.v17-selected{background:linear-gradient(#ffef6a,#ffde25 40%,#f7c91a)!important;border:1px solid #ffeb57!important;color:#171b1b!important;text-shadow:none!important;box-shadow:0 2px 3px #000a,inset 0 0 0 1px #7b6b21!important}
+header.v17-hud .v17-navlinks>button.v17-big.v17-selected:before,header.v17-hud .v17-navlinks>button.v17-big.v17-selected:after{display:block!important;content:"";position:absolute;left:5px;right:5px;height:3px;background:var(--v17-stripe);border-radius:1px}
+header.v17-hud .v17-navlinks>button.v17-big.v17-selected:before{top:0}header.v17-hud .v17-navlinks>button.v17-big.v17-selected:after{bottom:0}
+.v17-selected .v17-status-led{background:#292b20;box-shadow:none}.v17-selected small{color:#292b20}.v17-selected .v17-brackets,.v17-big:hover .v17-brackets{opacity:1}
+header.v17-hud .v17-navlinks>button.v17-big:not(.v17-selected):hover{border-color:var(--v17-yellow)!important;color:var(--v17-yellow)!important}
+.v17-divider{width:1px;height:30px;background:#9a9b9470;margin:0 1px}
+header.v17-hud .v17-navlinks>button.v17-mini{width:clamp(32px,2.9vw,48px);height:clamp(35px,3.1vw,54px);flex-direction:column;gap:2px!important;padding:3px 1px!important;opacity:1;min-height:0}
+header.v17-hud .v17-navlinks>button.v17-mini svg{width:clamp(17px,1.65vw,28px)!important;height:clamp(17px,1.65vw,28px)!important;stroke-width:2.2}
+.v17-mini.v17-on svg,.v17-mini.v17-on small{color:#ffdf27!important}.v17-mini.v17-on:after{display:block!important;content:"";position:absolute;right:0;top:0;border-top:7px solid #fbdc32;border-left:7px solid transparent}
+.v17-mini:hover{border-color:#f4da42!important}
+.v15-menu-dropdown .v15-menu-item:hover,.v15-menu-dropdown .v15-menu-item:focus-visible{color:#fce14a!important;border-color:#c2a82a!important}
+.v8-footer-archive,.v8-footer-count{position:relative;overflow:visible;isolation:isolate;background:linear-gradient(#303334,#15191a 60%,#252829)!important;border:1px solid #777b77!important;border-radius:5px!important}
+.v8-footer-archive:before,.v8-footer-archive:after,.v8-footer-count:before,.v8-footer-count:after{content:"";position:absolute;left:4px;right:4px;height:4px;background:var(--v17-stripe);z-index:-1;border-radius:1px}
+.v8-footer-archive:before,.v8-footer-count:before{top:0}.v8-footer-archive:after,.v8-footer-count:after{bottom:0}
+.v8-footer-archive .v17-brackets,.v8-footer-count .v17-brackets{opacity:1}
+.v8-footer-archive{width:clamp(150px,14vw,240px)!important;height:clamp(38px,4.65vh,54px)!important;gap:clamp(4px,.55vw,11px)!important;padding:5px 6px!important}
+.v8-footer-archive svg{stroke:#888b86;fill:#353a39;stroke-width:1.4;width:clamp(19px,2.2vw,38px);height:auto;flex:none;transform:rotate(-17deg)}
+.v17-archive-type{display:grid;text-align:center;line-height:1.05}.v17-archive-type strong{font:800 clamp(13px,1.24vw,22px)/1.04 "Microsoft YaHei",sans-serif;letter-spacing:.01em}
+.v17-archive-type small{font:600 clamp(6px,.5vw,9px)/1.2 Arial,sans-serif;color:#aeb1ab}
+.v8-footer-count{position:absolute;right:0;width:clamp(126px,11.2vw,202px)!important;height:clamp(40px,4.65vh,58px)!important;padding:5px 10px 7px!important;gap:0!important;text-align:left;grid-template-columns:1fr;align-content:center;min-width:0}
+#v8-count-text{white-space:nowrap;font-family:Arial,sans-serif!important;font-weight:800;line-height:1.05;letter-spacing:-.035em}
+#v8-count-text b,#v8-count-text strong{font-size:clamp(19px,1.85vw,32px);font-weight:900}#v8-count-text b{color:var(--v17-yellow)}#v8-count-text strong{color:#ecece6}#v8-count-text span{font-size:clamp(9px,.93vw,15px);letter-spacing:0}
+.v8-footer-count>div{position:absolute;right:9px;bottom:9px;width:26%;height:3px;border-color:#706941}#v8-count-bar{background:var(--v17-yellow)}
+.v17-count-status{font:600 clamp(5px,.48vw,8px)/1.25 Arial,sans-serif!important;color:#b4b5b0;white-space:nowrap}
+.v9-disc-tooltip.visible{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:1px;padding:5px 7px!important;transform:translate(10%,calc(-100% - .5cqw));border-color:#686d69!important}
+.v9-disc-tooltip b{font:800 .83cqw/1.05 Arial,sans-serif;color:#efefe9}.v9-disc-tooltip small{font:500 .65cqw/1 Arial,sans-serif;color:#b2b6b0}
+.v9-disc-tooltip:after{display:none}
+/* Stable native cursor: no follower delay, high contrast edge on bright pages. */
+@media(pointer:fine){html body.v10-native-cursor[data-view],html body.v10-native-cursor[data-view] *,html body.v10-native-cursor[data-view] :is(button,a,[role=button],input[type=button],input[type=range],.zone,#screen,#lid,#next,#prev,.v9-upright,.v8-program-row,.ps-leaf,.ps-disc,.poster-trace,.v7-carousel,.v7-arc-cases,.v7-arc-case){cursor:url("media/v17-crosshair.svg") 20 20,crosshair!important}html body.v10-native-cursor[data-view] :is(input[type=text],input[type=search],input[type=email],textarea){cursor:text!important}}
+/* File download card sits LEFT of the centered original resume; not over the page. */
+.v17-portfolio-download{position:absolute;right:calc(100% + clamp(20px,3.2vw,64px));top:50%;transform:translateY(-50%);width:clamp(155px,15vw,250px);display:grid;gap:7px;padding:9px;line-height:1.15;text-decoration:none!important;background:linear-gradient(#353839,#171a1b);color:#f5f2e8;box-shadow:0 8px 22px #0005,inset 0 0 0 1px #161b1c;border:1px solid #888d86;border-radius:5px}
+.v17-portfolio-download img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#e5e5df;border:1px solid #858781}
+.v17-portfolio-download .v17-file-title{font:800 clamp(12px,1.04vw,17px)/1.23 "Microsoft YaHei",sans-serif;color:#fff}
+.v17-portfolio-download small{font:700 10px/1.05 Arial,sans-serif;color:#b7b8b1}
+.v17-portfolio-download .v17-download-row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;background:linear-gradient(#ffec6a,#f7d227);color:#16191a;font:800 12px/1.25 "Microsoft YaHei",sans-serif;border-radius:3px}
+.v17-download-row svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
+.v17-portfolio-download:hover,.v17-portfolio-download:focus-visible{outline:2px solid #ffe13b;outline-offset:3px}
+@media(max-width:1000px){header.v17-hud .v17-navlinks>button.v17-big{min-width:78px;padding:4px 5px!important;gap:4px!important}.v17-big strong{font-size:12px}.v17-portfolio-download{width:155px;right:calc(100% + 17px)}}
+@media(max-width:780px){header.v17-hud{padding:0 7px!important;height:56px!important}.v17-navlinks{gap:3px!important}header.v17-hud .v17-navlinks>button.v17-big{min-width:0;width:57px;height:35px;padding:3px!important;justify-content:center;gap:2px!important}.v17-big strong{font-size:10px;letter-spacing:0}.v17-big small{font-size:5.5px;letter-spacing:0}.v17-big>span{align-items:center}header.v17-hud .v17-navlinks>button.v17-big svg{width:12px!important;height:12px!important}.v17-status-led{top:3px;right:3px;width:3px;height:3px}.v17-divider{display:none}header.v17-hud .v17-navlinks>button.v17-mini{width:29px!important;height:32px!important}.v17-mini small{font-size:5px}.v17-portfolio-download{position:absolute;top:calc(100% + 14px);left:0;right:0;transform:none;width:100%;grid-template-columns:66px 1fr;align-items:center;padding:6px;gap:6px}.v17-portfolio-download img{grid-row:span 2}.v17-portfolio-download small{display:none}.v17-portfolio-download .v17-download-row{padding:3px 6px}.v16-resume-shade{align-items:start;padding-top:8dvh;padding-bottom:100px}.v16-resume-sheet{width:min(83vw,calc(69dvh * .707))}.v17-brackets{inset:-3px}}
+/* Final layout pass: give the counter and second line their own breathing room. */
+.v8-footer-count{height:clamp(48px,5.7vh,66px)!important;align-content:center;padding:8px 10px 10px!important}
+.v8-footer-count>div{bottom:11px!important;right:9px;max-width:25%}
+.v17-count-status{line-height:1.25!important;margin-top:1px}
+.v9-disc-tooltip small{display:block!important;line-height:1.15!important}
+.v15-channel-zero .v17-ready{position:absolute;top:5%;right:5%;bottom:auto;left:auto;font:700 clamp(6px,.65vw,12px)/1.1 "Consolas",monospace;letter-spacing:.02em;color:#a2d8bd;text-align:right;background:transparent!important;padding:0;text-shadow:0 0 4px #62c6a17a}
+.v15-channel-zero .v17-ready:before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;margin-right:4px;background:#a0e9bf}
+@media(max-width:780px){
+ header.v17-hud .v17-big>span{display:flex!important;min-width:0}
+ header.v17-hud .v17-big strong{display:block!important;font-size:10px;line-height:1.1;white-space:nowrap}
+ header.v17-hud .v17-big small{font-size:5px;line-height:1.05}
+ header.v17-hud .v17-navlinks>button.v17-big{width:54px;flex-shrink:0}
+ header.v17-hud .v17-navlinks>button.v17-mini{width:27px!important;flex-shrink:0}
+ header.v17-hud .v17-navlinks>button.v13-return{width:33px!important;flex-shrink:0}
+ header.v17-hud .v17-navlinks>button.v13-return svg{width:32px!important}
+ .v7-mobile-nav button{background:var(--v15-hardware-bg)!important;border:1px solid var(--v15-hardware-line)!important;border-radius:4px!important;box-shadow:var(--v15-hardware-shadow)!important}
+}
+@media(max-width:350px){header.v17-hud .v17-big small{display:none}header.v17-hud .v17-navlinks>button.v17-big{width:44px}header.v17-hud .v17-navlinks>button.v17-mini{width:24px!important}}
+/* V18: clean black/yellow hardware; no diagonal caution stripes. */
+header.v17-hud .v17-navlinks>button.v17-big.v17-selected:before,
+header.v17-hud .v17-navlinks>button.v17-big.v17-selected:after,
+.v8-footer-archive:before,.v8-footer-archive:after,.v8-footer-count:before,.v8-footer-count:after{display:none!important;content:none!important;background:none!important}
+.v17-selected .v17-brackets,.v8-footer-archive .v17-brackets,.v8-footer-count .v17-brackets{opacity:1!important}
+.v9-disc-tooltip b{font-family:"Microsoft YaHei","Segoe UI",sans-serif!important;font-weight:700!important}
+.v9-disc-tooltip small{font-family:"Microsoft YaHei","Segoe UI",sans-serif!important;font-size:.65cqw!important}
+@media(max-width:780px){header.v17-hud .v17-navlinks>button.v17-big{width:66px;height:38px}.v17-big strong{font-size:11px!important}.v17-big small{font-size:6px!important}}
+@media(max-width:350px){header.v17-hud .v17-navlinks>button.v17-big{width:57px}}
+/* Noninteractive continuously rendered standby CRT layer. */
+.v16-screen-idle{pointer-events:none!important}
+/* V19: only the physical cassette deck and tapes are visible, not a panel.
+   The underlying photo stays in place with a mild cool defocus for legibility. */
+.v10-radio-shade{background:rgba(39,53,59,.17)!important;backdrop-filter:blur(3px) saturate(.86)!important;-webkit-backdrop-filter:blur(3px) saturate(.86)!important}
+.v10-radio{background:transparent!important;border:0!important;box-shadow:none!important;pointer-events:none!important}
+.v10-radio-head,.v10-tape-tray{background:transparent!important;border:0!important;box-shadow:none!important;pointer-events:none!important}
+.v10-radio .v10-deck,.v10-radio .v10-radio-close,.v10-radio .v10-tape-list{pointer-events:auto!important}
+.v10-radio .v10-tape-list{background:transparent!important}
+.v10-radio .v10-tape-card{box-shadow:0 4px 9px #0007}
+.v10-radio .v10-tape-card.selected{box-shadow:0 0 9px #6ac8f04f,0 4px 9px #0007}

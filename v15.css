@@ -1,0 +1,46 @@
+
+/* CRT launch: original first page, real viewport-to-television alignment. */
+.v15-channel-zero{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:#161c1c;z-index:5;pointer-events:none}
+.v15-channel-zero img{display:block;width:100%;height:100%;object-fit:contain;filter:brightness(.91) contrast(.99)}
+.v15-channel-zero:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-linear-gradient(0deg,#0d192019 0 1px,transparent 1px 3px),radial-gradient(ellipse,transparent 45%,#08141645 100%);box-shadow:inset 0 0 13px #0a111380}
+.v15-channel-zero span{position:absolute;bottom:3%;left:5%;font:500 clamp(8px,.87vw,14px)/1 "Consolas",monospace;color:#a7dca0;text-shadow:0 0 3px #74b27a;background:#101a1880;padding:2px 3px}
+.v15-boot{position:fixed;inset:0;overflow:hidden;z-index:1000;isolation:isolate;pointer-events:auto;background:#020306;transition:background 1.01s cubic-bezier(.2,.77,.26,1)}
+.v15-boot.pullback{background:#02030600}
+.v15-boot.fade{opacity:0;transition:opacity .5s}
+.v15-boot-tube{position:absolute;top:50%;left:50%;width:min(86vw,1100px,138dvh);aspect-ratio:16/9;transform:translate(-50%,-50%);border-radius:9%/12%;overflow:hidden;background:#090e12;box-shadow:0 0 0 2px #597b8d3b,0 0 22px #8bd3ef4d,inset 0 0 35px #030707;isolation:isolate}
+.v15-boot-glass{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:#111715;box-shadow:inset 0 0 40px #030707}
+.v15-boot-glass:after{content:"";position:absolute;inset:0;z-index:10;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse at 46% 43%,transparent 46%,#01060920 70%,#000b 100%),repeating-linear-gradient(0deg,#00000025 0 1px,transparent 1px 3px);box-shadow:inset 0 0 26px #0a161c9e}
+.v15-snow,.v15-bars,.v15-boot-cover{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0}
+.v15-snow{image-rendering:pixelated;filter:contrast(.85) brightness(.83);mix-blend-mode:screen;z-index:4}
+.v15-bars{background:linear-gradient(90deg,#b7b5a7 0 14.28%,#b1ac45 14.28% 28.56%,#56aaa7 28.56% 42.84%,#5a9860 42.84% 57.12%,#a06491 57.12% 71.4%,#9c3c4c 71.4% 85.68%,#4b558c 85.68% 100%);z-index:3}
+.v15-bars:before{content:"";position:absolute;inset:72% 0 0;background:linear-gradient(90deg,#223763 0 14.28%,#101314 14.28% 28.56%,#883b6e 28.56% 42.84%,#53a5a5 42.84% 57.12%,#111317 57.12% 71.4%,#a9aa9a 71.4% 85.68%,#151521 85.68%)}
+.v15-bars:after{content:"";position:absolute;inset:88% 0 0;background:linear-gradient(90deg,#1b293b 0 20%,#c0c1b2 20% 40%,#392f55 40% 60%,#111916 60% 80%,#282d37 80%)}
+.v15-boot-cover{z-index:2;object-fit:contain;background:#101617;filter:brightness(.95)}
+.v15-power-line{position:absolute;left:7%;right:7%;top:50%;height:1px;background:#d2f0ff;box-shadow:0 0 8px #b1d5e6;opacity:0;z-index:6}
+.v15-sync-band{position:absolute;inset:0;z-index:7;opacity:0;pointer-events:none;background:linear-gradient(180deg,transparent 0%,#10161655 40%,#a9d0dd22 42%,transparent 46%);animation:v15-roll 1.25s linear infinite}
+@keyframes v15-roll{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+.v15-boot-osd{position:absolute;z-index:8;left:5%;top:5%;font:500 clamp(12px,1.2vw,22px)/1 "Consolas",monospace;color:#9ce29a;text-shadow:0 0 5px #85dc8a;opacity:0}
+.v15-boot-tube[data-phase="line"] .v15-snow{opacity:.85;animation:v15-snow-expand .44s cubic-bezier(.2,.8,.2,1) forwards}
+.v15-boot-tube[data-phase="line"] .v15-power-line{opacity:.9;animation:v15-line-fade .42s ease-out forwards}
+@keyframes v15-snow-expand{from{transform:scaleY(.008)}to{transform:scaleY(1)}}
+@keyframes v15-line-fade{0%,15%{opacity:.8}100%{opacity:0}}
+.v15-boot-tube[data-phase="snow"] .v15-snow{opacity:.88}
+.v15-boot-tube[data-phase="snow"] .v15-sync-band{opacity:.5}
+.v15-boot-tube[data-phase="bars"] .v15-bars{opacity:.9}
+.v15-boot-tube[data-phase="bars"] .v15-snow{opacity:.18}
+.v15-boot-tube[data-phase="bars"] .v15-boot-osd{opacity:.8}
+.v15-boot-tube[data-phase="lock"] .v15-boot-cover{opacity:.9;animation:v15-lock .52s ease-out both}
+.v15-boot-tube[data-phase="lock"] .v15-snow{opacity:.55;animation:v15-snow-clear .52s linear forwards}
+.v15-boot-tube[data-phase="lock"] .v15-sync-band{opacity:.5}
+.v15-boot-tube[data-phase="cover"] .v15-boot-cover{opacity:1}
+@keyframes v15-snow-clear{from{opacity:.55}to{opacity:.07}}
+@keyframes v15-lock{0%{transform:translateY(5%) skewY(-1deg);filter:brightness(.63) saturate(.5)}40%{transform:translateY(-1.2%) skewY(.35deg);filter:brightness(.84)}100%{transform:none;filter:brightness(.95)}}
+.v15-booting{overflow:hidden}
+.v15-idle{position:fixed;inset:0;background:#02030a;z-index:1100;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:none!important;outline:none;touch-action:none;animation:v15-idle-in .35s ease-out forwards}
+.v15-idle canvas{display:block;width:100%;height:100%;object-fit:contain;cursor:none!important}
+.v15-idle-scan{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,#0009 100%);cursor:none!important}
+@keyframes v15-idle-in{from{opacity:0}to{opacity:1}}
+.v15-idle-active{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.v15-idle{animation:none}}
+/* Preserve the exact page edges inside the curved CRT safety area. */
+.v15-boot-cover{inset:2.3% 2.7%;width:94.6%;height:95.4%;object-fit:contain}

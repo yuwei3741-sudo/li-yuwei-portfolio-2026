@@ -1,0 +1,98 @@
+/* V20 */
+.v5-room.v3-stage.v7-room.v8-room.v12-room{background-image:url(media/room20.webp)!important}
+.v12-room .v13-case-face{filter:none!important}
+.v12-room .v13-case-print{font-size:.54cqw;letter-spacing:.025em}
+.v12-room .v13-case:hover{transform:translateY(-.9cqw) scale(1.09)}
+.v3-crt:has(.ed20,.reader20,.v12-fashion)::after,.v3-crt:has(.ed20,.reader20,.v12-fashion)::before{opacity:.035!important}
+#project:has(.ed20,.reader20){background:#111313!important;overflow:auto!important;filter:none!important;scrollbar-width:thin}
+.ed20,.reader20{color:#f5f3ea;background:#111313;min-height:100%;font-family:Arial,'Microsoft YaHei',sans-serif}
+.ed20{padding:6vh 5vw;display:flex;flex-direction:column;justify-content:center;gap:5vh}
+.ed20 .edtitle{position:static!important;display:flex!important;align-items:baseline;justify-content:space-between;height:auto;width:auto;background:none;padding:0 0 2vh; border-bottom:1px solid #676762;pointer-events:auto}
+.edtitle h1{font:900 clamp(26px,3.5vw,64px)/1.2 'Microsoft YaHei';margin:0;letter-spacing:-.05em}
+.edtitle span,.edbar button{font:700 14px Arial,'Microsoft YaHei';letter-spacing:.03em}
+.edtitle span{color:#ebbb67}
+.edgrid{display:flex;gap:1.5vw}
+.edgrid button,.edpages button,.edbar button{display:block;cursor:pointer!important;background:none;box-shadow:none;border:0;position:relative;color:inherit;text-align:left;margin:0;padding:0}
+.edgrid button{flex:1;min-width:0}
+.edgrid button div{overflow:hidden;background:#252525}
+.edgrid button img{display:block;width:100%;height:min(37vh,25vw);object-fit:cover;transition:transform .6s}
+.edgrid button:hover img{transform:scale(1.045)}
+.edgrid button:hover,.edbar button:hover{color:#ffc66a}
+.edgrid strong,.edgrid small{display:block}
+.edgrid strong{font:bold clamp(20px,2vw,40px) Arial,'Microsoft YaHei';margin:2vh 0 5px}
+.edgrid small{font-size:14px;color:#b8b9b8}
+.edgrid b{position:absolute;right:0;bottom:1vh;font-size:25px;color:#ffc66a}
+.edbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:center;background:#131515f7;padding:14px 5%;gap:2vw;min-height:60px}
+.edbar button{padding:7px 12px}
+.edbar .selected{color:#111;background:#ffcb61;border-radius:2px}
+.edpages{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding-bottom:24px}
+.edpages button{width:100%;cursor:zoom-in!important}
+.edpages .menuprint{width:40%}
+.edpages img{display:block;width:100%;height:auto;margin:auto;max-width:2400px}
+.edpages img[src*="shark/7."],.edpages img[src*="shark/8."]{max-width:960px}
+.edpages img[src*="hi-"]{max-width:1600px}
+.v12-rack .cotton20{aspect-ratio: .83;height:auto!important;filter:drop-shadow(6px 12px 8px #33281724)}
+.v12-rack:not(.detail) .v12-garment:not(.active) .cotton20{transform:translateX(-50%) rotateY(var(--side20))!important}
+.v12-rack .v12-shirts{perspective:2800px;--shirt-w:min(20vw,46vh)}
+.v12-rack.detail .v12-shirts{--shirt-w:min(36vw,48vh)}
+.v12-rack .v12-rail{z-index:1}
+.v12-rack .v12-shirts{z-index:2}
+.cotton20 span{display:block;position:absolute;inset:0;isolation:isolate;transition:transform .52s;backface-visibility:hidden}
+.cotton20 img{width:100%;height:100%;display:block}
+.cotton20 i{position:absolute;display:block;left:57%;top:30%;width:14%;height:10%;background-size:1500% auto;background-position:82.1% 11.2%;mix-blend-mode:screen;filter:contrast(1.42)}
+.cotton20 .rear20 i{left:27%;top:28%;width:46%;height:32%;background-size:540% auto;background-position:81.8% 73%;mix-blend-mode:screen}
+.v12-garment[data-i="0"] .cotton20 i{mix-blend-mode:multiply;filter:grayscale(1) contrast(2.9) brightness(1.8)}
+.cotton20 .rear20{transform:rotateY(-180deg)}
+.back-view .cotton20 .face20{transform:rotateY(180deg)}
+.back-view .cotton20 .rear20{transform:rotateY(0deg)}
+.v12-rack-tools .original20{left:50%;bottom:3%;transform:translateX(-50%);width:auto;padding:0 16px;border-radius:20px;font:600 14px Arial}
+.v12-rack-tools .v12-garment-title{bottom:10%}
+.v12-rack.detail .v12-garment:not(.active){filter:none!important;opacity:.08}
+.v12-rack-tools{z-index:14}
+@media(max-width:760px){
+.ed20{padding:65px 6vw 40px;gap:20px}
+.edgrid{flex-direction:column;gap:20px}
+.edgrid button img{height:24vh}
+.edgrid strong{margin:8px 0 4px}
+.edbar{gap:2px;flex-wrap:wrap;padding:43px 0 8px}
+.edbar button{font-size:12px;padding:7px}
+.v12-rack .v12-shirts{--shirt-w:29vw}
+.v12-rack.detail .v12-shirts{--shirt-w:min(65vw,45vh)}
+.v12-rack .v12-rack-prev{left:4%}.v12-rack .v12-rack-next{right:4%}
+.v12-fashion .v12-rack:not(.detail){height:55vh;min-height:300px}
+}
+#project .edgrid button small{display:block!important;opacity:1!important;margin:8px 0;color:#b7bab7!important}
+.edgrid:has(button:nth-child(3)) button div{background:#1b2022;display:grid;place-items:center;padding:1vw}
+.edgrid:has(button:nth-child(3)) button img{object-fit:contain;height:min(30vh,19vw)}
+.edgrid:has(button:nth-child(3)) button:nth-child(2) div{background:#07384b}
+.edgrid:has(button:nth-child(3)) button:nth-child(3) div{background:#56232b}
+.edgrid:has(button:nth-child(3)) button:hover img{transform:scale(1.03)}
+.edgrid:has(button:nth-child(3)) button:nth-child(2) img{object-position:center}
+.edpages:has(.menuprint){background:#ecebe8}
+@media(max-width:760px){.edgrid:has(button:nth-child(3)) button img{height:22vh}.edgrid:has(button:nth-child(3)) button div{padding:12px}}
+#project .edbar .selected,#project .edbar .selected:hover{color:#151515!important}
+.v12-fashion .fashion-intro img{aspect-ratio:16/9}
+.v12-rack .v12-rack-tools .v12-rack-back{top:9%!important;left:7%!important}
+.v12-rack .v12-rack-tools .v12-rack-flip{top:9%!important;right:7%!important}
+.v12-rack .v12-rack-tools .v12-garment-title{bottom:11%!important}
+#project .v12-fashion .v12-rack{height:clamp(420px,80dvh,960px);scroll-margin:0}
+#project .v12-rack.detail .v12-shirts{--shirt-w:min(34vw,39vh);top:7%}
+#project .v12-rack-tools button.original20{display:block!important;position:absolute!important;top:auto!important;left:50%!important;bottom:2.5%!important;width:142px!important;height:36px!important;min-width:142px!important;white-space:nowrap!important;color:#fff!important;background:#292925!important;font-size:14px!important;line-height:34px!important;padding:0!important;transform:translateX(-50%)!important;z-index:6}
+#project .v12-rack-tools .v12-garment-title{color:#211f1d!important;margin:0!important;bottom:12%!important}
+#project .cotton20 .rear20 i{background-size:460% auto;background-position:82% 70%;height:37%;top:27%}
+#project .cotton20 .face20 i{background-position:82.1% 12.1%;width:11%;left:56%;height:9%}
+@media(max-width:780px){
+main.v0 .mobile-library{margin:18px auto 0!important}
+main.v0 .mobile-library>div:not(.v7-mobile-nav){gap:10px}
+main.v0 .mobile-library .v7-mobile-nav{display:none}
+main.v0 .mobile-library:before{content:'光盘收藏架　 /　 DISC ARCHIVE';display:block;color:#dfceb1;font:700 13px Arial;padding:12px 0;border-top:1px solid #ccb49755;margin-bottom:10px}
+#project .v12-rack.detail .v12-shirts{--shirt-w:min(62vw,39vh);top:14%}
+#project .v12-fashion .v12-rack:not(.detail){height:clamp(260px,72vw,450px);min-height:0}
+}
+#project .cotton20 .rear20 i{background-position:82% 73.8%;height:37%;clip-path:polygon(12% 0,88% 0,100% 13%,100% 100%,0 100%,0 13%)}
+#project .v12-rack:not(.detail) .v12-shirts{perspective:4500px}
+#project .v12-rack:not(.detail) .v12-garment:not(.active) .cotton20{transform:translateX(-50%) rotateY(var(--side20)) rotateZ(1deg)!important}
+@media(max-width:780px){.v0 .mobile-library>div:not(.v7-mobile-nav){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}}
+#project .v12-garment[data-i="0"] .cotton20 i{filter:grayscale(1) brightness(2.9) contrast(5)}
+#project .v12-garment[data-i="0"] .cotton20 .rear20 i{clip-path:polygon(9% 15%,91% 15%,91% 75%,9% 75%)}
+#project .v12-garment[data-i="4"] .cotton20 .rear20 i{height:40%;background-position:82% 75.5%}

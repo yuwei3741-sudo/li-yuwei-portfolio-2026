@@ -1,0 +1,13 @@
+/* Landscape presentation: the outer shell gives touch devices a normal 1120×630 viewport. */
+@media (pointer:coarse), (max-height:680px) {
+  .v8-footer-archive,.v8-footer-count,header.v17-hud .v17-navlinks>button{touch-action:manipulation}
+  .v10-radio{display:grid!important;grid-template-columns:47% 53%;align-items:center;justify-items:center;overflow:hidden!important;width:min(95%,970px)!important;height:94dvh!important}
+  .v10-deck{grid-column:1;grid-row:1;margin:0!important;width:min(32vw,calc(85dvh * .638))!important;min-width:0!important;max-width:360px!important}
+  .v10-tape-tray{grid-column:2;grid-row:1;min-height:0!important;width:100%!important;padding:12px!important;align-self:center}
+  .v10-tape-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;width:100%!important;overflow:visible!important;justify-items:center}
+  .v10-tape-card{width:100%!important;min-width:0!important;max-width:205px}
+  .v10-radio-head{position:absolute!important;inset:0 0 auto!important;z-index:999;height:44px!important}
+  .v16-resume-sheet{width:min(35vw,calc(80dvh * .707))!important}
+  .v17-portfolio-download{right:calc(100% + 25px)!important;width:165px!important}
+  .v10-tape-title{overflow:hidden;text-overflow:ellipsis}
+}

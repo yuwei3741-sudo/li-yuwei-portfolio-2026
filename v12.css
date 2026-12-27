@@ -1,0 +1,58 @@
+
+/* Exact supplied background: no retouching, scaling crop stays responsive. */
+.v5-room.v3-stage.v7-room.v8-room.v12-room{background:url(media/room-v12.webp) center/100% 100% no-repeat!important;filter:none!important}
+.v12-room .v9-top-scrim,.v12-room .v9-photo-repair,.v12-room .v7-photo-patch,.v12-room .v7-photo-cable,.v12-room .v8-photo-detail,.v12-room .v11-photo-bank,.v12-room .v11-cd-contact{display:none!important}
+.v12-room #screen{border-radius:9%/12%}
+.v12-room #screen.v7-playing{box-shadow:inset 0 0 1.5cqw #020f14,0 0 1px #12191c}
+.v12-room #lid .ps-lid-face{background:linear-gradient(180deg,#bab7ae,#93928b 60%,#d5d1c6)!important;border:1px solid #777b76;opacity:0}
+.v12-room #lid.loading .ps-lid-face{opacity:1}
+.v12-room #lid:not(.loading) .disc-well{opacity:0}
+.v12-room #lid.loading .disc-well,.v12-room #lid.loaded .disc-well{opacity:1}
+.v12-room #lid:not(.loading):not(.loaded){background:transparent!important;box-shadow:none!important}
+.v12-case-hit{position:absolute;z-index:2;background:transparent!important;border:0!important;border-radius:1px;padding:0;pointer-events:auto;cursor:pointer!important;box-shadow:none!important;outline:none}
+.v12-case-hit:hover,.v12-case-hit:focus-visible{outline:1px solid #f3dca58a;box-shadow:0 0 .55cqw #f0c47d5e,inset 0 0 1cqw #edbf6b28!important}
+.v12-bank{position:absolute;right:146px;display:flex;align-items:center;gap:4px;pointer-events:auto;background:#11191cd9;border:1px solid #d8e1e23d;padding:2px 5px}
+.v12-bank button{color:#e8e5df;background:none;border:0;font:23px/1 Arial;height:30px;width:28px;cursor:pointer}
+.v12-bank button:hover{color:#ffc376}
+.v12-bank-dots{display:flex;gap:4px}
+.v12-bank-dots i{width:5px;height:5px;border-radius:50%;background:#87939566}.v12-bank-dots i.on{background:#f6e7c7}
+.v12-room .v9-disc-tooltip{transform:translate(-48%,-115%);white-space:nowrap;background:#0e181bd9;border-color:#94a3ad60}
+.v8-guide-main.v1{background:linear-gradient(90deg,#071117a9,#06141d19),url(media/room-v12.webp) center/cover no-repeat}
+.v8-guide-main .v8-guide-room{left:15.8vw}
+.v12-about{min-height:100dvh;display:grid;grid-template-columns:minmax(220px,.75fr) minmax(360px,1.4fr);gap:clamp(24px,5vw,90px);max-width:1280px;width:90%;margin:auto;padding:100px 0 55px;align-items:start;color:#e9e7e1}
+.v12-about-intro{position:sticky;top:16vh;padding-top:8vh}.v12-about-intro h1{font:900 italic clamp(58px,10vw,144px)/.83 var(--v10-display),sans-serif;letter-spacing:-.07em;margin:0 0 32px}.v12-about-intro h2{font-size:26px;margin:0 0 32px}
+.v12-resume-link{display:inline-flex;border:1px solid #ddd6be65;color:#e5e0d5;text-decoration:none;padding:12px 18px;font-size:15px}
+.v12-resume-link:hover{background:#e2dbc7;color:#111}
+.v12-resume{background:#f3f2ef;box-shadow:0 12px 40px #0008;border-radius:3px;overflow:hidden;width:100%;max-width:810px;line-height:0}
+.v12-resume img{width:100%;height:auto;display:block}
+.v12-fashion .v12-rack{height:clamp(480px,77vh,780px);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;isolation:isolate;background:radial-gradient(ellipse at center,#f6f5f3 0%,#e4e2df 100%);margin:0 auto;color:#262625;outline:none;perspective:1400px;touch-action:pan-y}
+.v12-rail{position:absolute;left:12%;right:12%;top:24%;height:7px;border-radius:99px;background:linear-gradient(0deg,#444746,#b7b8b5 28%,#f9faf6 52%,#858983 82%,#353735);box-shadow:0 2px 5px #0004;transition:opacity .48s;z-index:3}
+.v12-rail i{position:absolute;top:-5px;left:-5px;width:15px;height:16px;border:1px solid #676c67;border-radius:50%;background:radial-gradient(circle at 32% 32%,#f2f2ed,#747873 65%,#a4a6a2);box-shadow:1px 2px 3px #0004}
+.v12-rail i:last-child{left:auto;right:-5px}
+.v12-shirts{position:absolute;top:24%;left:14%;right:14%;height:59%;display:flex;justify-content:center;align-items:flex-start;gap:clamp(9px,1.1vw,20px);transform-style:preserve-3d;--shirt-w:clamp(190px,22vw,315px)}
+.v12-rack .v12-garment{position:relative!important;inset:auto!important;flex:0 0 clamp(46px,6.4vw,95px);width:auto!important;min-width:0;height:100%;padding:0;aspect-ratio:auto;transform:none!important;z-index:1;background:transparent!important;border:0!important;box-shadow:none!important;transition:flex-basis .58s cubic-bezier(.18,.83,.27,1),opacity .4s,filter .45s;cursor:pointer!important;overflow:visible;perspective:900px}
+.v12-rack .v12-garment.active{flex-basis:var(--shirt-w);z-index:8}
+.v12-rack .v12-garment-object{width:var(--shirt-w);height:var(--shirt-w);position:absolute;left:50%;top:0;transform:translateX(-50%) rotateY(var(--side));transform-origin:center 2%;transform-style:preserve-3d;transition:transform .58s cubic-bezier(.18,.83,.27,1);pointer-events:none}
+.v12-rack .v12-garment.active .v12-garment-object{transform:translateX(-50%) rotateY(0deg)}
+.v12-rack .v12-garment .hanger{height:16%;width:57%;top:-.5%;left:21.5%;transform:none!important;z-index:1;pointer-events:none}
+.v12-rack .v12-garment .hanger svg{stroke:#6b5a47;stroke-width:2.7}
+.v12-rack .v12-garment .garment-turn{top:.65%!important;transform:none!important;transform-style:preserve-3d;transition:transform .55s ease;z-index:2}
+.v12-rack .v12-garment.back-view .garment-turn{transform:rotateY(180deg)!important}
+.v12-rack .v12-garment .v4-shirt.front{border:0!important;box-shadow:none!important}
+.v12-rack .v12-garment .v4-shirt.front:after{display:none!important}
+.v12-rack.detail .v12-rail{opacity:.06}
+.v12-rack.detail .v12-shirts{top:15%;left:9%;right:9%;height:64%;display:block;--shirt-w:clamp(245px,31vw,440px)}
+.v12-rack.detail .v12-garment{position:absolute!important;top:0!important;left:calc(50% + var(--delta)*17%)!important;width:var(--shirt-w)!important;transform:translateX(-50%) scale(.72)!important;opacity:.13;filter:blur(2px);pointer-events:none;transition:left .55s ease,opacity .5s,filter .5s,transform .5s}
+.v12-rack.detail .v12-garment .v12-garment-object{transform:translateX(-50%) rotateY(0deg)}
+.v12-rack.detail .v12-garment.active{transform:translateX(-50%) scale(1)!important;left:50%!important;opacity:1;filter:none;pointer-events:auto}
+.v12-rack-tools{position:absolute;inset:0;pointer-events:none}.v12-rack-tools[hidden]{display:none!important}
+.v12-rack-tools button{position:absolute;pointer-events:auto;background:#e9e7e3b3;color:#343331;border:1px solid #98959099;border-radius:50%;width:38px;height:38px;font:24px/1 Arial;cursor:pointer}
+.v12-rack-tools button:hover{background:#262725;color:#fff}
+.v12-rack-prev{left:26%;top:44%}.v12-rack-next{right:26%;top:44%}.v12-rack-back{left:4%;top:5%}.v12-rack-flip{right:4%;top:5%}
+.v12-garment-title{position:absolute;left:0;right:0;bottom:5%;text-align:center;font-size:clamp(16px,1.6vw,24px);font-weight:600}
+@media(max-width:780px){.v12-about{grid-template-columns:1fr;padding-top:80px;gap:24px}.v12-about-intro{position:static;padding:0}.v12-about-intro h1{font-size:60px}.v12-bank{right:0;bottom:40px}.v12-rack .v12-garment{flex-basis:38px}.v12-rack .v12-garment.active{flex-basis:150px}.v12-shirts{left:3%;right:3%;--shirt-w:160px;gap:4px}.v12-rack.detail .v12-shirts{--shirt-w:220px}.v12-rack-prev{left:12%}.v12-rack-next{right:12%}}
+/* The garment wall occupies a complete reader viewport, so neighboring
+   original PDF pages do not distract during browsing. */
+.v12-fashion .v12-rack{height:clamp(480px,91dvh,1050px);scroll-margin-block:0}
+.v12-rack .v12-garment .v4-shirt.front{transform:translateZ(2px)}
+.v12-rack .v12-garment .v4-shirt.rear{transform:rotateY(180deg) translateZ(2px)}

@@ -1,0 +1,15 @@
+
+/* Crumpled original document unfolds against warm off-white paper surface. */
+.v14-about .v12-about-intro{align-self:start}
+.v14-paper-surface{position:relative;width:100%;max-width:810px;aspect-ratio:.707;overflow:visible;isolation:isolate;background:radial-gradient(ellipse at 38% 27%,#f0ede7,#e5e1d9 68%,#d8d4cc);border-radius:1px;box-shadow:0 12px 40px #0007;transition:background .35s}
+.v14-paper-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:1;transition:opacity .18s;pointer-events:none}
+.v14-paper-trigger{position:absolute!important;inset:0;width:100%;height:100%;background:transparent!important;border:0!important;cursor:pointer!important}
+.v14-paper-trigger[hidden]{display:none!important}
+.v14-paper-final{display:block;position:absolute;inset:4.5%;opacity:0;pointer-events:none;transition:opacity .16s;box-shadow:1px 4px 13px #332b2341;line-height:0}
+.v14-paper-final img{display:block;width:100%;height:100%;object-fit:contain;background:white}
+.v14-paper-surface.unfolded .v14-paper-canvas{opacity:0}
+.v14-paper-surface.unfolded .v14-paper-final{opacity:1;pointer-events:auto}
+.v14-paper-surface.unfolded .v14-paper-final img{cursor:zoom-in}
+@media(max-width:780px){.v14-paper-surface{max-width:100%}}
+.v14-paper-surface{width:min(100%,calc((100dvh - 116px)*.707));justify-self:center}
+@media(max-width:780px){.v14-paper-surface{width:100%}}

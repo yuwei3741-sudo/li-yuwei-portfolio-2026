@@ -1,0 +1,44 @@
+
+/* V16: the actual photograph is zoomed from the TV glass to the full room.
+   No independent screen rectangle is resized or swapped during the dolly. */
+body.v16-camera-boot{overflow:hidden!important}
+body.v16-camera-boot header,body.v16-camera-boot .v8-footer{opacity:0;pointer-events:none!important;transition:opacity .48s ease}
+body.v16-camera-boot.v16-camera-pullback header,body.v16-camera-boot.v16-camera-pullback .v8-footer{opacity:1}
+.v12-room #screen.v16-boot-screen{z-index:70!important;box-shadow:0 0 0 100vmax rgb(3 5 8)!important;transition:box-shadow 1.28s cubic-bezier(.19,.70,.22,1);background:#0b1113!important}
+.v12-room #screen.v16-boot-screen.v16-pulling{box-shadow:0 0 0 100vmax rgb(3 5 8 / 0)!important}
+.v16-screen-boot{position:absolute;inset:0;z-index:30;overflow:hidden;border-radius:inherit;pointer-events:none;background:#111715}
+.v16-screen-boot .v15-boot-tube{position:absolute;inset:0;top:0;left:0;width:100%;height:100%;aspect-ratio:auto;transform:none;border-radius:inherit;box-shadow:none}
+.v16-screen-boot .v15-boot-glass{background:#161c1c;box-shadow:none}
+.v16-screen-boot .v15-boot-cover{inset:0;width:100%;height:100%;object-fit:contain;background:#161c1c;filter:brightness(.91) contrast(.99)}
+.v16-screen-boot .v15-boot-glass:after{background:repeating-linear-gradient(0deg,#0d192019 0 1px,transparent 1px 3px),radial-gradient(ellipse,transparent 45%,#08141645 100%);box-shadow:inset 0 0 13px #0a111380}
+.v16-screen-boot .v15-boot-osd{top:auto;bottom:3%;left:5%;font:500 clamp(8px,.87vw,14px)/1 "Consolas",monospace;color:#a7dca0;background:#101a1880;padding:2px 3px}
+.v16-screen-boot .v15-boot-tube[data-phase="cover"] .v15-boot-osd{opacity:1}
+.v16-screen-boot .v15-boot-tube[data-phase="cover"] .v15-boot-cover{filter:brightness(.91) contrast(.99)}
+.v16-screen-idle{position:absolute!important;inset:0!important;width:100%;height:100%;z-index:22!important;overflow:hidden;border-radius:inherit;pointer-events:none!important;cursor:inherit!important;display:block!important;box-shadow:none;animation:v16-idle-in .4s ease-out forwards}
+.v16-screen-idle canvas{width:100%;height:100%;object-fit:fill;cursor:inherit!important}
+.v16-screen-idle .v15-idle-scan{border-radius:inherit;cursor:inherit!important;background:radial-gradient(ellipse,transparent 42%,#03061180 100%);box-shadow:inset 0 0 10px #000b}
+@keyframes v16-idle-in{from{opacity:.1}to{opacity:1}}
+/* Resume stays on the original room, not a separate profile page.
+   Paper crumple mesh uses the same original resume as the final full page. */
+.v16-resume-shade{position:fixed;inset:0;z-index:180;display:grid;place-items:center;box-sizing:border-box;padding-top:5dvh;background:rgba(109,109,107,.69);backdrop-filter:blur(.65px);pointer-events:auto;overflow:auto;animation:v16-resume-in .24s ease-out}
+@keyframes v16-resume-in{from{opacity:0}to{opacity:1}}
+.v16-resume-sheet{position:relative;width:min(88vw,calc(81dvh * .707));aspect-ratio:.707;isolation:isolate;overflow:visible;line-height:0}
+.v16-resume-sheet .v14-paper-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:1;transition:opacity .16s;pointer-events:none}
+.v16-resume-page{position:absolute;inset:0;display:block;background:#fff;opacity:0;pointer-events:none;box-shadow:0 3px 8px #18171022;transition:opacity .18s;line-height:0}
+.v16-resume-page img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.v16-resume-sheet.unfolded .v14-paper-canvas{opacity:0}
+.v16-resume-sheet.unfolded .v16-resume-page{opacity:1;pointer-events:auto}
+.v16-resume-sheet .v14-paper-trigger{position:absolute;inset:0;background:transparent!important;border:0!important;pointer-events:auto;cursor:pointer}
+.v16-resume-sheet .v14-paper-trigger[hidden]{display:none!important}
+.v16-resume-close.v13-return{position:absolute!important;right:-52px!important;top:-39px!important;z-index:10;width:40px!important;height:28px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.v16-resume-close.v13-return svg{width:40px!important;height:28px!important}
+@media(max-width:780px){.v16-resume-shade{padding-top:7dvh}.v16-resume-sheet{width:min(85vw,calc(80dvh * .707))}.v16-resume-close.v13-return{right:0!important;top:-37px!important}}
+@media(prefers-reduced-motion:reduce){.v16-screen-idle,.v16-resume-shade{animation:none}}
+/* Keep the hardware HUD completely out of the opening close-up. It fades
+   only after the actual physical CRT and desktop are already in view. */
+body.v16-camera-boot:not(.v16-ui-reveal) header.v15-hud,body.v16-camera-boot:not(.v16-ui-reveal) .v8-footer{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+body.v16-camera-boot.v16-ui-reveal header.v15-hud,body.v16-camera-boot.v16-ui-reveal .v8-footer{visibility:visible!important;pointer-events:none!important;animation:v16-hud-show .48s ease-out both}
+@keyframes v16-hud-show{from{opacity:0}to{opacity:1}}
+.v16-screen-boot .v15-boot-glass:after,.v15-channel-zero:after{background:repeating-linear-gradient(0deg,#0d192013 0 .4px,transparent .4px 1.5px),radial-gradient(ellipse,transparent 45%,#08141645 100%);box-shadow:inset 0 0 13px #0a111380}
+/* Lock the camera against legacy mouse-parallax loops while it is pulling out. */
+.v12-room.v16-camera-stage{transform:var(--v16-camera-transform,none)!important;transform-origin:0 0!important;transition:none!important}

@@ -1,0 +1,64 @@
+/* Offline font set: real Chinese grotesk and condensed-feeling italic display.
+   Original PDF/art lettering is image content and is not overwritten. */
+@font-face{font-family:"Archive SC";src:url("media/fonts-v10/ArchiveSC-Regular.woff") format("woff");font-style:normal;font-weight:400 500;font-display:swap}
+@font-face{font-family:"Archive SC";src:url("media/fonts-v10/ArchiveSC-Bold.woff") format("woff");font-style:normal;font-weight:600 900;font-display:swap}
+@font-face{font-family:"Archive Latin";src:url("media/fonts-v10/ArchiveLatin.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Archive Display";src:url("media/fonts-v10/ArchiveDisplay.woff") format("woff");font-style:italic;font-weight:700 900;font-display:swap}
+:root{--v10-sans:"Archive SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--v10-latin:"Archive Latin","Segoe UI",Arial,sans-serif;--v10-display:"Archive Display","Arial Black","Arial Narrow",sans-serif;--v10-lcd-font:Consolas,"Courier New",monospace;--v8-mono:var(--v10-latin);--v7-mono:var(--v10-latin);--v6-mono:var(--v10-latin)}
+body{font-family:var(--v10-sans)!important;letter-spacing:normal}
+body :where(button,input,textarea,select,label,nav,h1,h2,h3,h4,h5,h6,p,strong,b,span,small,a,code,li,dt,dd){font-family:var(--v10-sans)!important}
+.v9-navlinks button{font-weight:600;letter-spacing:-.025em;font-size:clamp(12px,.93vw,16px)}
+.v8-channel-code,.v8-enter-channel span,.v7-selected>span,.v9-disc-tooltip small,.v8-footer-count,.v8-program-kicker,.v7-gallery-heading,.v7-gallery-rail,.v7-rack-controls,.v5-channel-tab,.v7-tv-osd{font-family:var(--v10-latin)!important;letter-spacing:.005em}
+.v8-channel-code{font-family:var(--v10-display),var(--v10-sans)!important;font-weight:800;font-style:italic;letter-spacing:-.03em}
+.v8-program-row strong,.v8-enter-channel,.v7-selected h1,.exhibit-heading h2,.v5-about h1,.v4-exhibit h2{font-family:var(--v10-sans)!important;font-weight:700;letter-spacing:-.045em}
+.v8-program-row.active strong{transform:skewX(-5deg);transform-origin:left center;font-weight:800}
+.v8-channel-kind{font-family:var(--v10-sans)!important;font-weight:400;letter-spacing:-.015em}
+.v8-enter-channel span{font-family:var(--v10-display)!important;font-style:italic;font-weight:700}
+.v8-program-kicker,.v8-program-foot small,.v7-gallery-heading,.v7-gallery-rail,.v7-rack-ticks button{letter-spacing:.035em}
+.v7-selected h1{font-size:clamp(24px,3.4vw,52px);line-height:1.04}
+.v8-footer-archive{font-family:var(--v10-sans)!important;font-weight:500;letter-spacing:-.03em}
+.v9-disc-tooltip{font-family:var(--v10-sans)!important;letter-spacing:-.02em}
+.v9-disc-tooltip b{font-weight:600}
+.v9-case-side small,.v9-spine-print-title{font-family:var(--v10-latin)!important}
+.v10-native-cursor,.v10-native-cursor *{cursor:auto!important}
+.v10-native-cursor :is(button,a,[role=button],input[type=button],input[type=range],#screen,#lid,#next,#prev,.v9-upright,.v7-arc-case,.v8-program-row,.ps-leaf,.ps-disc,.poster-trace){cursor:pointer!important}
+.v10-native-cursor :is(.v7-carousel,.v7-arc-cases,.v7-arc-case){cursor:grab!important}
+.v10-native-cursor :is(.v7-carousel,.v7-arc-cases,.v7-arc-case):active{cursor:grabbing!important}
+.v10-native-cursor input:is([type=text],[type=search],[type=email]),.v10-native-cursor textarea{cursor:text!important}
+#pointer{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+/* No fake image enlargement: preserve 16:9 source and gentle color grade,
+   leave a clean insertion point for a new high-resolution plate. */
+.v10-room .v8-photo-detail{filter:url(#v8-display-detail) contrast(1.025) saturate(.96)}
+/* A restrained, realistic CD rack occupying the same right-hand table spot.
+   It covers the four old baked-in display cases, supports 8 independent
+   jewel shells with a narrow physical side, and provides contact shadows. */
+.v10-room #shelf.v10-shelf{z-index:13;overflow:visible!important;perspective:none;isolation:isolate}
+.v10-storage-shadow{position:absolute;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 48% 63%,#130d08ce 0 28%,#110a0591 49%,#140c052a 68%,transparent 83%);filter:blur(.25cqw);border-radius:50%;transform:skewY(-3.5deg);transform-origin:left bottom}
+.v10-storage-rack{position:absolute;z-index:1;pointer-events:none;isolation:isolate;overflow:visible}
+.v10-rack-back{position:absolute;inset:0;clip-path:polygon(0% 12%,100% 0%,100% 87%,0% 100%);background:linear-gradient(90deg,#201a15,#161611 17%,#1c1a14 48%,#171713 80%,#282016),repeating-linear-gradient(90deg,transparent 0 8%,#150f0b59 8% 8.6%);box-shadow:inset 0 0 12px #0009}
+.v10-rack-back:before{position:absolute;inset:1% 1% 6%;content:"";background:repeating-linear-gradient(90deg,#49403550 0 1px,#19171420 1px 2px,transparent 2px 12.1%);opacity:.7}
+.v10-rack-side{position:absolute;width:2.65%;height:89%;top:11%;background:linear-gradient(90deg,#564032,#2c211a 35%,#150e0a 73%,#443125);border:1px solid #8d6f542d;box-shadow:1px 0 2px #0008}
+.v10-rack-side.left{left:0}.v10-rack-side.right{right:0;top:0;height:89%;transform:skewY(-7deg);background:linear-gradient(90deg,#3c3128,#211810 65%,#5b4634)}
+.v10-rack-base{position:absolute;left:0;right:0;bottom:0;height:7%;background:linear-gradient(180deg,#5e4935,#35281e 36%,#18100b 85%,#090706);transform:skewY(-3.5deg);transform-origin:left bottom;box-shadow:0 3px 4px #0705039c;border-top:1px solid #a0805864}
+.v10-room .v9-upright.v10-upright-case{--shell-depth:.69cqw;--shell-width:9.2cqw}
+.v10-upright-case .v9-jewel-object{transform:translateX(-50%) rotateY(var(--turn)) rotateX(-2.6deg) rotateZ(var(--lean))}
+.v10-upright-case .v9-case-front,.v10-upright-case .v9-case-back{border:1px solid #b8c0b481;box-shadow:inset 0 0 0 1px #c7cabb26}
+.v10-upright-case .v9-case-front img{filter:brightness(.86) saturate(.91)}
+.v10-upright-case .v9-case-side{border-color:#b4af966a;box-shadow:inset 1px 0 0 #d9d3b56a,inset -1px 0 0 #020302c0}
+.v10-upright-case .v9-spine-print-title{font-size:.50cqw;font-weight:600;letter-spacing:-.01em}
+.v10-upright-case .v9-case-top{background:linear-gradient(180deg,#7f8070,#30332b 15%,#222520 62%,#777a68)}
+.v10-upright-case:hover .v9-jewel-object,.v10-upright-case:focus-visible .v9-jewel-object{transform:translateX(-50%) translateY(-.43cqw) translateZ(.18cqw) rotateY(calc(var(--turn) - 8deg)) rotateX(-2.6deg) rotateZ(var(--lean))}
+.v10-upright-case:hover .v9-case-front img{filter:brightness(1) saturate(.93)}
+.v10-upright-case:hover .v9-case-side{border-color:#d7c79b}
+.v10-radio :is(button,span,small,b,strong,p,label,input){font-family:var(--v10-sans)!important}
+.v10-radio .v10-deck-brand strong,.v10-radio .v10-tape-title,.v10-radio .v10-mini-tape .v10-tape-title{font-family:var(--v10-display)!important;font-style:italic}
+.v10-radio :is(.v10-deck-brand small,.v10-lcd-head,.v10-lcd-time,.v10-tape-meta,.v10-track-index,.v10-seek,.v10-controls small,.v10-volume,.v10-import-card small){font-family:var(--v10-latin)!important}
+.v10-radio .v10-lcd-time{font-family:var(--v10-lcd-font)!important}
+.v10-radio-playing .v9-navlinks button[aria-label^="电台"]::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#95d9bf;box-shadow:0 0 6px #95d9bf8f;position:absolute;right:-7px;top:2px}
+/* Native cursor overrides V5 home-view selectors. */
+html body.v10-native-cursor[data-view],html body.v10-native-cursor[data-view] *{cursor:auto!important}
+html body.v10-native-cursor[data-view] :is(button,a,[role=button],input[type=button],input[type=range],.zone,#screen,#lid,#next,#prev,.v9-upright,.v8-program-row,.ps-leaf,.ps-disc,.poster-trace){cursor:pointer!important}
+html body.v10-native-cursor[data-view] :is(.v7-carousel,.v7-arc-cases,.v7-arc-case){cursor:grab!important}
+html body.v10-native-cursor[data-view] :is(.v7-carousel,.v7-arc-cases,.v7-arc-case):active{cursor:grabbing!important}
+html body.v10-native-cursor[data-view] :is(input[type=text],input[type=search],input[type=email],textarea){cursor:text!important}
+html body.v10-native-cursor[data-view] :is(button,a,[role=button],.zone,#screen,#lid,.v9-upright,.v8-program-row,.ps-leaf,.ps-disc,.poster-trace) *{cursor:inherit!important}
