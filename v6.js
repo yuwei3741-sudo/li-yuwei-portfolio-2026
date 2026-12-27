@@ -14,7 +14,8 @@ nav=function(){
 };
 function v6ToggleMenu(){v6MenuOpen=!v6MenuOpen;$('.v6-menu').classList.toggle('show',v6MenuOpen);$('.v6-menu-toggle').setAttribute('aria-expanded',String(v6MenuOpen));sound('tick')}
 function v6Box(p,side='front'){
- return '<span class="v6-jewel-solid '+(side==='disc'?'disc-side':'cover-side')+'"><span class="v6-jewel-back"></span><span class="v6-jewel-spine"></span><span class="v6-jewel-front"><span class="v6-jewel-paper"><img src="'+p.cover+'" alt="" draggable="false"></span><span class="v6-jewel-tray"><span class="v6-disc-rim"><img src="'+p.disc+'" alt="" draggable="false"></span></span><span class="v6-jewel-hinge"></span><span class="v6-jewel-bevel"></span><span class="v6-jewel-glass"></span></span></span>';
+ const cover=window.V25FastArt?.(p.cover)||p.cover, disc=window.V25FastArt?.(p.disc)||p.disc;
+ return '<span class="v6-jewel-solid '+(side==='disc'?'disc-side':'cover-side')+'"><span class="v6-jewel-back"></span><span class="v6-jewel-spine"></span><span class="v6-jewel-front"><span class="v6-jewel-paper"><img src="'+cover+'" alt="" draggable="false"></span><span class="v6-jewel-tray"><span class="v6-disc-rim"><img src="'+disc+'" alt="" draggable="false"></span></span><span class="v6-jewel-hinge"></span><span class="v6-jewel-bevel"></span><span class="v6-jewel-glass"></span></span></span>';
 }
 home=function(){
  homeV4Base();

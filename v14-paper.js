@@ -9,7 +9,7 @@
   const ctx=canvas.getContext('2d');if(!ctx)return null;
   const texture=document.createElement('canvas'),tc=texture.getContext('2d');
   const tw=Math.min(720,img.naturalWidth),th=Math.round(img.naturalHeight*tw/img.naturalWidth);texture.width=tw;texture.height=th;tc.drawImage(img,0,0,tw,th);
-  const nx=26,ny=36,vs=[],ts=[];
+  const lite=matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<700,nx=lite?13:19,ny=lite?18:26,vs=[],ts=[];
   const aspect=img.naturalWidth/img.naturalHeight;
   for(let y=0;y<=ny;y++)for(let x=0;x<=nx;x++){
    const key=y*(nx+1)+x,u=x/nx,v=y/ny,dx=(u-.5)*aspect,dy=v-.5;
@@ -58,7 +58,7 @@
    }
   }
   let raf=0,start=null,done=false;
-  function animate(now){if(!canvas.isConnected)return;if(start===null)start=now;const t=Math.min(1,(now-start)/1460);render(t);if(t<1)raf=requestAnimationFrame(animate);else{done=true;onFinish()}}
+  function animate(now){if(!canvas.isConnected)return;if(start===null)start=now;const t=Math.min(1,(now-start)/850);render(t);if(t<1)raf=requestAnimationFrame(animate);else{done=true;onFinish()}}
   render(0);return{play(){if(!done&&!raf)raf=requestAnimationFrame(animate)}};
  }
  let prevFocus=null;
@@ -70,14 +70,17 @@
   if(busy||overlay.childElementCount)return;
   if(view!==0)baseGo(0);
   prevFocus=document.activeElement;document.body.dataset.open='v16-resume';
-  overlay.innerHTML='<div class="v16-resume-shade" role="dialog" aria-modal="true" aria-label="简历"><div class="v16-resume-sheet"><canvas class="v14-paper-canvas" aria-label="纸团展开为简历" role="img"></canvas><div class="v16-resume-page" aria-label="简历预览"><img src="media/resume/page-1.webp" alt="李堉炜的简历"></div><button class="v14-paper-trigger" aria-label="展开简历"></button><a class="v17-portfolio-download" href="media/opening/portfolio.pdf" download="李堉炜_完整作品集.pdf" aria-label="下载完整作品集 PDF"><img src="media/opening/portfolio-cover.webp" alt="作品集封面"><span class="v17-file-title">完整作品集<small> PDF · 45 页 · 18.9 MB</small></span><span class="v17-download-row">下载作品集<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></span></a><button class="v16-resume-close v13-return" aria-label="返回">'+returnIcon+'</button></div></div>';
+  overlay.innerHTML='<div class="v16-resume-shade" role="dialog" aria-modal="true" aria-label="简历"><div class="v16-resume-sheet"><canvas class="v14-paper-canvas" aria-label="纸团展开为简历" role="img"></canvas><div class="v16-resume-page" aria-label="简历预览"><img src="'+(window.V25FastArt?.('media/resume/page-1.webp')||'media/resume/page-1.webp')+'" alt="李堉炜的简历"></div><button class="v14-paper-trigger" aria-label="展开简历"></button><a class="v17-portfolio-download" href="media/opening/portfolio.pdf" download="李堉炜_完整作品集.pdf" aria-label="下载完整作品集 PDF"><img src="media/opening/portfolio-cover.webp" alt="作品集封面"><span class="v17-file-title">完整作品集<small> PDF · 45 页 · 18.9 MB</small></span><span class="v17-download-row">下载作品集<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></span></a><button class="v16-resume-close v13-return" aria-label="返回">'+returnIcon+'</button></div></div>';
   const modal=$('.v16-resume-shade'),surface=$('.v16-resume-sheet'),canvas=surface.querySelector('.v14-paper-canvas'),final=surface.querySelector('.v16-resume-page'),img=final.querySelector('img'),trigger=surface.querySelector('.v14-paper-trigger'),close=surface.querySelector('.v16-resume-close');
   modal.onclick=e=>{if(e.target===modal)closeResume()};close.onclick=closeResume;close.focus({preventScroll:true});
-  const finish=()=>{if(!surface.isConnected)return;surface.classList.add('unfolded');trigger.hidden=true;final.tabIndex=0;surface.dataset.paper='unfolded'};
-  function init(){if(!surface.isConnected)return;surface.style.aspectRatio=img.naturalWidth+'/'+img.naturalHeight;if(matchMedia('(prefers-reduced-motion:reduce)').matches){finish();return}const paper=createPaper(canvas,img,finish);if(!paper){finish();return}
-    surface.dataset.paper='crumpled';const timer=setTimeout(()=>paper.play(),365);trigger.onclick=()=>{clearTimeout(timer);paper.play()};trigger.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();clearTimeout(timer);paper.play()}};
+  let fullReady=false,started=false;const full=new Image();full.decoding='async';full.fetchPriority='high';
+  const upgrade=()=>{if(surface.isConnected&&fullReady&&surface.classList.contains('unfolded'))img.src=full.src};
+  full.onload=()=>{fullReady=true;upgrade()};full.src='media/resume/page-1.webp';
+  const finish=()=>{if(!surface.isConnected)return;surface.classList.add('unfolded');trigger.hidden=true;final.tabIndex=0;surface.dataset.paper='unfolded';upgrade()};
+  function init(){if(!surface.isConnected||started)return;started=true;surface.style.aspectRatio=img.naturalWidth+'/'+img.naturalHeight;if(matchMedia('(prefers-reduced-motion:reduce)').matches){finish();return}const paper=createPaper(canvas,img,finish);if(!paper){finish();return}
+    surface.dataset.paper='crumpled';const timer=setTimeout(()=>paper.play(),120);trigger.onclick=()=>{clearTimeout(timer);paper.play()};trigger.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();clearTimeout(timer);paper.play()}};
   }
-  if(img.complete&&img.naturalWidth)init();else img.onload=init;
+  if(img.complete&&img.naturalWidth)init();else {img.onload=init;img.onerror=()=>{if(fullReady){img.src=full.src;init()}else finish()}};
  }
  go=function(i){if(i===3){openResume();return}baseGo(i)};
  window.V16ResumeOpen=openResume;

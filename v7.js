@@ -73,14 +73,19 @@ function v7IsMobileArchive(){
  if(matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<600)return true;
  try{return ['rotated','landscape'].includes(window.parent.document.body.dataset.orientation)}catch{return false}
 }
-let v7GalleryNodes=[],v7LastFrame=0,v7LastRendered=NaN;
+let v7GalleryNodes=[],v7LastFrame=0,v7LastRendered=NaN,v7UpgradeTimer=0,v7UpgradeKey='';
+function v7UpgradeVisible(){
+ const k=v7RackIndex,node=v7GalleryNodes[k],i=v3order[k];if(!node||!node.isConnected)return;
+ const key=String(i);if(v7UpgradeKey===key)return;v7UpgradeKey=key;
+ const imgs=node.querySelectorAll('img');['cover','disc'].forEach((kind,j)=>{const img=imgs[j];if(!img||img.dataset.hd==='1')return;const full=new Image();full.decoding='async';full.fetchPriority='low';full.onload=()=>{if(img.isConnected){img.src=full.src;img.dataset.hd='1'}};full.src='media/archive-mobile/'+kind+'-'+i+'.webp'});
+}
+function v7QueueUpgrade(){clearTimeout(v7UpgradeTimer);v7UpgradeTimer=setTimeout(v7UpgradeVisible,180)}
 function v7WakeGallery(){
  if(v7RackRAF!==null||document.hidden||!$('.v7-gallery'))return;
  v7RackRAF=requestAnimationFrame(v7GalleryFrame);
 }
 function v7ArchiveBox(i){
  const p=cfg.channels[i];
- if(!v7IsMobileArchive())return v6Box(p,'disc');
  return v6Box({...p,cover:'media/archive-mobile/cover-'+i+'.webp',disc:'media/archive-mobile/disc-'+i+'.webp'},'disc').replaceAll('<img src=','<img decoding="async" src=');
 }
 function v7RackPick(k){
@@ -118,12 +123,12 @@ function v7GalleryFrame(now=performance.now()){
  }
  const moving=v7RackTarget!==v7RackPos;
  gallery.classList.toggle('v7-moving',moving);
- if(moving)v7WakeGallery();else v7LastFrame=0;
+ if(moving){clearTimeout(v7UpgradeTimer);v7WakeGallery()}else{v7LastFrame=0;v7QueueUpgrade()}
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){v7LastFrame=0;v7WakeGallery()}});
 film=function(){
  if(v7RackRAF!==null)cancelAnimationFrame(v7RackRAF);
- v7RackRAF=null;v7LastFrame=0;v7LastRendered=NaN;
+ clearTimeout(v7UpgradeTimer);v7UpgradeKey='';v7RackRAF=null;v7LastFrame=0;v7LastRendered=NaN;
  v7RackPos=v7RackTarget=v6LastRack;v7RackIndex=v6LastRack;
  main.innerHTML='<section class="v6-album v7-gallery'+(v7IsMobileArchive()?' v7-lite':'')+'"><div class="v7-gallery-heading"><span>CD ARCHIVE</span><b>08 / COLLECTION</b></div><div class="v7-carousel" tabindex="0" aria-label="拖动或滚轮浏览光盘，点击当前光盘打开"><div class="v7-arc-track"></div><div class="v7-arc-cases">'+v3order.map((i,k)=>'<button class="v6-arc-case v7-arc-case" data-k="'+k+'" data-ch="'+i+'" data-hint="Check Case" aria-label="'+cfg.channels[i].title+' CD">'+v7ArchiveBox(i)+'</button>').join('')+'</div></div><div class="v7-gallery-bottom"><div class="v7-selected"><small id="v7-rack-num"></small><h1 id="v7-rack-title"></h1><span id="v7-rack-en"></span></div><div class="v7-gallery-rail"><div class="v7-rail-row"><button class="v7-round" onclick="v7RackAdvance(-1)" aria-label="上一张">←</button><div class="v7-rail-ticks">'+v3order.map((i,k)=>'<button class="v7-track-step" data-k="'+k+'" onclick="v7RackPick('+k+')" aria-label="'+cfg.channels[i].title+'"><i></i><small>'+chNumber(i)+'</small></button>').join('')+'</div><button class="v7-round" onclick="v7RackAdvance(1)" aria-label="下一张">→</button></div><span>DRAG / SCROLL　·　CD COLLECTION</span></div><div class="v7-gallery-desc"><button onclick="showCase(v3order[v7RackIndex])">[ CHECK CASE ↗ ]</button><p id="v7-rack-desc"></p></div></div></section>';
  v7GalleryNodes=all('.v7-arc-case');v7GalleryCaption(v7RackIndex);v7GalleryFrame();
@@ -140,7 +145,7 @@ const v7PreviousGo=go;
 go=function(i){
  if(i!==2){
   if(v7RackRAF!==null)cancelAnimationFrame(v7RackRAF);
-  v7RackRAF=null;v7LastFrame=0;v7GalleryNodes=[];v7LastRendered=NaN;
+  clearTimeout(v7UpgradeTimer);v7UpgradeKey='';v7RackRAF=null;v7LastFrame=0;v7GalleryNodes=[];v7LastRendered=NaN;
  }
  return v7PreviousGo(i);
 };
