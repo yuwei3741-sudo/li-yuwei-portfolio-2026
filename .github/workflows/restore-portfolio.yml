@@ -1,0 +1,27 @@
+name: Restore original portfolio PDF
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore and verify the original web PDF
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected="8a93113914d11ba39002eb9a27855d4889a04d4a83e2722b4cf3b25b062d94a5"
+          if [ -f media/opening/portfolio.pdf ]; then
+            echo "$expected  media/opening/portfolio.pdf" | sha256sum -c -
+            exit 0
+          fi
+          cat media/opening/.pdf-parts/portfolio.part-{00,01,02} > media/opening/portfolio.pdf
+          echo "$expected  media/opening/portfolio.pdf" | sha256sum -c -
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add media/opening/portfolio.pdf
+          git rm media/opening/.pdf-parts/portfolio.part-{00,01,02}
+          git commit -m "Restore verified complete V25 portfolio PDF"
+          git push origin HEAD:main
