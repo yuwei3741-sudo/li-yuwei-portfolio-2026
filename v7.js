@@ -69,43 +69,80 @@ function v7GalleryCaption(k){
  const p=cfg.channels[v3order[k]];$('#v7-rack-num').textContent='DISC '+chNumber(v3order[k])+' / 08';$('#v7-rack-title').textContent=p.title;$('#v7-rack-en').textContent=p.en+' / 2026';$('#v7-rack-desc').textContent=p.desc;
  all('.v7-track-step').forEach((b,i)=>b.classList.toggle('on',i===k));
 }
-function v7RackPick(k){
- let d=k-(Math.round(v7RackTarget)%8+8)%8;if(d>4)d-=8;if(d< -4)d+=8;v7RackTarget=Math.round(v7RackTarget)+d;v7RackIndex=k;v6LastRack=k;v7GalleryCaption(k);sound('tick')
+function v7IsMobileArchive(){
+ if(matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<600)return true;
+ try{return ['rotated','landscape'].includes(window.parent.document.body.dataset.orientation)}catch{return false}
 }
-function v7RackAdvance(d){v7RackTarget=Math.round(v7RackTarget)+d;const k=(Math.round(v7RackTarget)%8+8)%8;v7RackIndex=k;v6LastRack=k;v7GalleryCaption(k);sound('tick')}
-function v7GalleryFrame(){
- const gallery=$('.v7-gallery');if(!gallery)return;
- v7RackPos+=(v7RackTarget-v7RackPos)*.12;
- if(Math.abs(v7RackTarget-v7RackPos)<.0009)v7RackPos=v7RackTarget;
+let v7GalleryNodes=[],v7LastFrame=0,v7LastRendered=NaN;
+function v7WakeGallery(){
+ if(v7RackRAF!==null||document.hidden||!$('.v7-gallery'))return;
+ v7RackRAF=requestAnimationFrame(v7GalleryFrame);
+}
+function v7ArchiveBox(i){
+ const p=cfg.channels[i];
+ if(!v7IsMobileArchive())return v6Box(p,'disc');
+ return v6Box({...p,cover:'media/archive-mobile/cover-'+i+'.webp',disc:'media/archive-mobile/disc-'+i+'.webp'},'disc').replaceAll('<img src=','<img decoding="async" src=');
+}
+function v7RackPick(k){
+ let d=k-(Math.round(v7RackTarget)%8+8)%8;if(d>4)d-=8;if(d< -4)d+=8;v7RackTarget=Math.round(v7RackTarget)+d;v7RackIndex=k;v6LastRack=k;v7GalleryCaption(k);sound('tick');v7WakeGallery()
+}
+function v7RackAdvance(d){v7RackTarget=Math.round(v7RackTarget)+d;const k=(Math.round(v7RackTarget)%8+8)%8;v7RackIndex=k;v6LastRack=k;v7GalleryCaption(k);sound('tick');v7WakeGallery()}
+function v7GalleryFrame(now=performance.now()){
+ v7RackRAF=null;
+ const gallery=$('.v7-gallery');if(!gallery||document.hidden)return;
+ const mobile=gallery.classList.contains('v7-lite');
+ const elapsed=v7LastFrame?Math.min(48,Math.max(8,now-v7LastFrame)):16.667;
+ v7LastFrame=now;
+ const easing=1-Math.pow(mobile ? .79 : .88,elapsed/16.667);
+ v7RackPos+=(v7RackTarget-v7RackPos)*easing;
+ if(Math.abs(v7RackTarget-v7RackPos)<(mobile ? .008 : .0009))v7RackPos=v7RackTarget;
  const chosen=(Math.round(v7RackPos)%8+8)%8;
  if(chosen!==v7RackIndex){v7RackIndex=chosen;v6LastRack=chosen;v7GalleryCaption(chosen)}
- all('.v7-arc-case').forEach((el,k)=>{
-  const d=((k-v7RackPos+4)%8+8)%8-4,a=Math.abs(d),s=Math.sign(d);
-  // Nonlinear stage: same sequence and physical depth as the CD reference.
-  // Left-hand cases reveal their edges; right-hand cases trail down/back.
-  const x=d*(d<0?11.9:13.4)+Math.sin(d*.61)*1.7, y=d*4.7+.91*d*d, z=90*Math.exp(-a*4)-a*70-18*a*a;
-  const ay=-11+Math.min(62,a*(d<0?15:13))*(d<0?-1:1);
-  const az=-16+d*7,ax=9+d*3.7;
-  el.style.transform='translate(-50%,-50%) translate3d('+x+'vw,'+y+'vh,'+z+'px) rotateX('+ax+'deg) rotateY('+ay+'deg) rotateZ('+az+'deg)';
-  el.style.opacity=String(Math.max(0,Math.min(1,(4-a)*2.7)));el.style.filter='brightness('+Math.max(.5,1-a*.115)+') drop-shadow(0 14px 13px #0009)';
-  el.style.zIndex=String(100-Math.round(a*12));el.classList.toggle('selected',a<.5);
-  el.setAttribute('aria-pressed',String(a<.5));el.style.pointerEvents=a>3.65?'none':'auto';
- });
- v7RackRAF=requestAnimationFrame(v7GalleryFrame)
+ // Never repaint a settled carousel; only transforms/opacity change on touch screens.
+ if(v7RackPos!==v7LastRendered){
+  v7LastRendered=v7RackPos;
+  v7GalleryNodes.forEach((el,k)=>{
+   const d=((k-v7RackPos+4)%8+8)%8-4,a=Math.abs(d);
+   const x=d*(d<0?11.9:13.4)+Math.sin(d*.61)*1.7, y=d*4.7+.91*d*d,z=90*Math.exp(-a*4)-a*70-18*a*a;
+   const ay=-11+Math.min(62,a*(d<0?15:13))*(d<0?-1:1),az=-16+d*7,ax=9+d*3.7;
+   const fade=Math.max(0,Math.min(1,(4-a)*2.7)),brightness=Math.max(.5,1-a*.115);
+   el.style.transform='translate(-50%,-50%) translate3d('+x+'vw,'+y+'vh,'+z+'px) rotateX('+ax+'deg) rotateY('+ay+'deg) rotateZ('+az+'deg)';
+   el.style.opacity=String(mobile?fade*brightness:fade);
+   if(!mobile)el.style.filter='brightness('+brightness+') drop-shadow(0 14px 13px #0009)';
+   el.style.zIndex=String(100-Math.round(a*12));
+   const selected=a<.5;
+   if(el.classList.contains('selected')!==selected){el.classList.toggle('selected',selected);el.setAttribute('aria-pressed',String(selected))}
+   else if(!el.hasAttribute('aria-pressed'))el.setAttribute('aria-pressed',String(selected));
+   el.style.pointerEvents=a>3.65?'none':'auto';
+  });
+ }
+ const moving=v7RackTarget!==v7RackPos;
+ gallery.classList.toggle('v7-moving',moving);
+ if(moving)v7WakeGallery();else v7LastFrame=0;
 }
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){v7LastFrame=0;v7WakeGallery()}});
 film=function(){
- if(v7RackRAF)cancelAnimationFrame(v7RackRAF);
+ if(v7RackRAF!==null)cancelAnimationFrame(v7RackRAF);
+ v7RackRAF=null;v7LastFrame=0;v7LastRendered=NaN;
  v7RackPos=v7RackTarget=v6LastRack;v7RackIndex=v6LastRack;
- main.innerHTML='<section class="v6-album v7-gallery"><div class="v7-gallery-heading"><span>CD ARCHIVE</span><b>08 / COLLECTION</b></div><div class="v7-carousel" tabindex="0" aria-label="拖动或滚轮浏览光盘，点击当前光盘打开"><div class="v7-arc-track"></div><div class="v7-arc-cases">'+v3order.map((i,k)=>'<button class="v6-arc-case v7-arc-case" data-k="'+k+'" data-ch="'+i+'" data-hint="Check Case" aria-label="'+cfg.channels[i].title+' CD">'+v6Box(cfg.channels[i],'disc')+'</button>').join('')+'</div></div><div class="v7-gallery-bottom"><div class="v7-selected"><small id="v7-rack-num"></small><h1 id="v7-rack-title"></h1><span id="v7-rack-en"></span></div><div class="v7-gallery-rail"><div class="v7-rail-row"><button class="v7-round" onclick="v7RackAdvance(-1)" aria-label="上一张">←</button><div class="v7-rail-ticks">'+v3order.map((i,k)=>'<button class="v7-track-step" data-k="'+k+'" onclick="v7RackPick('+k+')" aria-label="'+cfg.channels[i].title+'"><i></i><small>'+chNumber(i)+'</small></button>').join('')+'</div><button class="v7-round" onclick="v7RackAdvance(1)" aria-label="下一张">→</button></div><span>DRAG / SCROLL　·　CD COLLECTION</span></div><div class="v7-gallery-desc"><button onclick="showCase(v3order[v7RackIndex])">[ CHECK CASE ↗ ]</button><p id="v7-rack-desc"></p></div></div></section>';
- v7GalleryCaption(v7RackIndex);v7GalleryFrame();
+ main.innerHTML='<section class="v6-album v7-gallery'+(v7IsMobileArchive()?' v7-lite':'')+'"><div class="v7-gallery-heading"><span>CD ARCHIVE</span><b>08 / COLLECTION</b></div><div class="v7-carousel" tabindex="0" aria-label="拖动或滚轮浏览光盘，点击当前光盘打开"><div class="v7-arc-track"></div><div class="v7-arc-cases">'+v3order.map((i,k)=>'<button class="v6-arc-case v7-arc-case" data-k="'+k+'" data-ch="'+i+'" data-hint="Check Case" aria-label="'+cfg.channels[i].title+' CD">'+v7ArchiveBox(i)+'</button>').join('')+'</div></div><div class="v7-gallery-bottom"><div class="v7-selected"><small id="v7-rack-num"></small><h1 id="v7-rack-title"></h1><span id="v7-rack-en"></span></div><div class="v7-gallery-rail"><div class="v7-rail-row"><button class="v7-round" onclick="v7RackAdvance(-1)" aria-label="上一张">←</button><div class="v7-rail-ticks">'+v3order.map((i,k)=>'<button class="v7-track-step" data-k="'+k+'" onclick="v7RackPick('+k+')" aria-label="'+cfg.channels[i].title+'"><i></i><small>'+chNumber(i)+'</small></button>').join('')+'</div><button class="v7-round" onclick="v7RackAdvance(1)" aria-label="下一张">→</button></div><span>DRAG / SCROLL　·　CD COLLECTION</span></div><div class="v7-gallery-desc"><button onclick="showCase(v3order[v7RackIndex])">[ CHECK CASE ↗ ]</button><p id="v7-rack-desc"></p></div></div></section>';
+ v7GalleryNodes=all('.v7-arc-case');v7GalleryCaption(v7RackIndex);v7GalleryFrame();
  const stage=$('.v7-carousel');let down=false,x=0,startX=0,startT=0,draggedNow=false,lastTime=0,blockClickUntil=0,wheelTimer;
  stage.onpointerdown=e=>{if(busy||overlay.childElementCount)return;down=true;draggedNow=false;startX=x=e.clientX;startT=v7RackTarget;lastTime=performance.now()};
- stage.onpointermove=e=>{if(!down)return;const dx=e.clientX-startX;if(Math.abs(dx)>7)draggedNow=true;if(draggedNow){v7RackTarget=startT-dx/Math.max(85,stage.clientWidth*.14);x=e.clientX}};
- function finish(){if(!down)return;down=false;if(draggedNow){v7RackTarget=Math.round(v7RackTarget);blockClickUntil=performance.now()+180;sound('tick')}}
+ stage.onpointermove=e=>{if(!down)return;const dx=e.clientX-startX;if(Math.abs(dx)>7)draggedNow=true;if(draggedNow){v7RackTarget=startT-dx/Math.max(85,stage.clientWidth*.14);x=e.clientX;if(e.pointerType==='touch'&&!stage.hasPointerCapture(e.pointerId)){try{stage.setPointerCapture(e.pointerId)}catch{}};v7WakeGallery()}};
+ function finish(){if(!down)return;down=false;if(draggedNow){v7RackTarget=Math.round(v7RackTarget);blockClickUntil=performance.now()+180;sound('tick');v7WakeGallery()}}
  stage.onpointerup=finish;stage.onpointerleave=finish;stage.onpointercancel=finish;
- stage.onwheel=e=>{e.preventDefault();if(overlay.childElementCount)return;const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;v7RackTarget+=Math.max(-1.25,Math.min(1.25,delta/145));clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>{v7RackTarget=Math.round(v7RackTarget);sound('tick')},110)};
+ stage.onwheel=e=>{e.preventDefault();if(overlay.childElementCount)return;const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;v7RackTarget+=Math.max(-1.25,Math.min(1.25,delta/145));v7WakeGallery();clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>{if(!stage.isConnected)return;v7RackTarget=Math.round(v7RackTarget);sound('tick');v7WakeGallery()},110)};
  stage.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();v7RackAdvance(e.key==='ArrowRight'?1:-1)}else if(e.key==='Enter'&&e.target===stage){e.preventDefault();showCase(v3order[v7RackIndex])}};
  all('.v7-arc-case').forEach(el=>{el.onclick=()=>{if(performance.now()<blockClickUntil)return;const k=+el.dataset.k;if(k===v7RackIndex&&Math.abs(v7RackTarget-v7RackPos)<.7)showCase(v3order[k]);else v7RackPick(k)}});
+};
+const v7PreviousGo=go;
+go=function(i){
+ if(i!==2){
+  if(v7RackRAF!==null)cancelAnimationFrame(v7RackRAF);
+  v7RackRAF=null;v7LastFrame=0;v7GalleryNodes=[];v7LastRendered=NaN;
+ }
+ return v7PreviousGo(i);
 };
 window.onpointermove=e=>{pointerEase.tx=e.clientX;pointerEase.ty=e.clientY;const h=e.target.closest('[data-hint]')?.dataset.hint||'';cursor.textContent=h;cursor.dataset.label=h;cursor.style.opacity=1;stagePan.tx=0;stagePan.ty=0};
 go(0);

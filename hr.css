@@ -11,3 +11,22 @@
   .v17-portfolio-download{right:calc(100% + 25px)!important;width:165px!important}
   .v10-tape-title{overflow:hidden;text-overflow:ellipsis}
 }
+
+/* Phone-only archive: same artwork, geometry and controls, without the expensive
+   eight nested 3-D/filter stacks inside the rotated landscape iframe. */
+.v7-gallery.v7-lite .v7-carousel{touch-action:none}
+.v7-gallery.v7-lite .v7-arc-case.v6-arc-case{
+  filter:none!important;transform-style:flat;will-change:auto;
+}
+.v7-gallery.v7-lite.v7-moving .v7-arc-case.v6-arc-case{will-change:transform,opacity}
+.v7-gallery.v7-lite .v6-jewel-solid{transform-style:flat;isolation:isolate}
+.v7-gallery.v7-lite .v6-jewel-back{transform:none;box-shadow:1px 3px 0 #323739,3px 6px 5px #0008}
+.v7-gallery.v7-lite .v6-jewel-front{transform:none;box-shadow:inset 1px 1px 0 #d7dfdf85,inset -1px -1px 0 #657176bf,2px 3px 0 #81878377,4px 5px 0 #24292d}
+.v7-gallery.v7-lite .v6-jewel-spine{transform:none;width:4.6%;z-index:2;opacity:.75}
+.v7-gallery.v7-lite .v6-jewel-paper,.v7-gallery.v7-lite .v6-disc-rim img{filter:none!important}
+.v7-gallery.v7-lite .v6-disc-rim:after,.v7-gallery.v7-lite .v6-jewel-glass{mix-blend-mode:normal}
+.v7-gallery.v7-lite .v6-disc-rim:after{opacity:.65}
+.v7-gallery.v7-lite .v7-arc-case.selected .v6-jewel-front{border-color:#d9e1df;box-shadow:inset 1px 1px 0 #e7eeec86,2px 3px 0 #798786,4px 5px 0 #272b2e}
+body:has(.v7-gallery.v7-lite) .v6-vault-shade.ps-shade{
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;background:#040405ed
+}
